@@ -484,6 +484,15 @@ export interface ContractRow {
   noteAr: string | null;
   activatedAt: string | null;
   cancelledAt: string | null;
+  // PHASE-068 (W-327 — T-09, migration 0271): the effective-dated price
+  // escalation clause (all-NULL = no clause).
+  escalationKind: string | null;
+  escalationEffectiveDate: string | null;
+  escalationCadence: string | null;
+  escalationStepPercent: string | null;
+  escalationStepAmount: string | null;
+  escalationIndexFactor: string | null;
+  escalationIndexSource: string | null;
 }
 
 const CONTRACT_COLUMNS = sql`id, created_at::text AS "createdAt", updated_at::text AS "updatedAt",
@@ -492,7 +501,11 @@ const CONTRACT_COLUMNS = sql`id, created_at::text AS "createdAt", updated_at::te
   start_date::text AS "startDate", end_date::text AS "endDate", monthly_amount AS "monthlyAmount",
   currency_code AS "currencyCode", status, renewed_to_contract_id AS "renewedToContractId",
   cancel_reason AS "cancelReason", note, note_ar AS "noteAr",
-  activated_at::text AS "activatedAt", cancelled_at::text AS "cancelledAt"`;
+  activated_at::text AS "activatedAt", cancelled_at::text AS "cancelledAt",
+  escalation_kind AS "escalationKind", escalation_effective_date::text AS "escalationEffectiveDate",
+  escalation_cadence AS "escalationCadence", escalation_step_percent AS "escalationStepPercent",
+  escalation_step_amount AS "escalationStepAmount", escalation_index_factor AS "escalationIndexFactor",
+  escalation_index_source AS "escalationIndexSource"`;
 
 export interface ContractInsert {
   partnerId: string;
@@ -508,6 +521,19 @@ export interface ContractInsert {
   note: string | null;
   noteAr: string | null;
   actorId: string | null;
+  /** PHASE-068 (W-327 — migration 0271): the RENEWED copy's carried
+   * escalation clause (the subscription's escalation continues into
+   * the new term — provenance + the NEXT renewal's own ladder; the
+   * copy's grid already carries the ladder-escalated prices). */
+  escalation?: {
+    kind: string;
+    effectiveDate: string;
+    cadence: string | null;
+    stepPercent: string | null;
+    stepAmount: string | null;
+    indexFactor: string | null;
+    indexSource: string | null;
+  } | null;
 }
 
 export async function insertContract(input: ContractInsert): Promise<ContractRow> {
@@ -516,10 +542,17 @@ export async function insertContract(input: ContractInsert): Promise<ContractRow
   await tx.execute(sql`
     INSERT INTO service_contracts (id, tenant_id, created_by, partner_id, project_id, title,
                                    title_ar, scope, fee_model, start_date, end_date,
-                                   monthly_amount, currency_code, status, note, note_ar)
+                                   monthly_amount, currency_code, status, note, note_ar,
+                                   escalation_kind, escalation_effective_date, escalation_cadence,
+                                   escalation_step_percent, escalation_step_amount,
+                                   escalation_index_factor, escalation_index_source)
     VALUES (${id}, erp.current_tenant_id(), ${input.actorId}, ${input.partnerId}, ${input.projectId},
             ${input.title}, ${input.titleAr}, ${input.scope}, ${input.feeModel}, ${input.startDate},
-            ${input.endDate}, ${input.monthlyAmount}, ${input.currencyCode}, 'DRAFT', ${input.note}, ${input.noteAr})
+            ${input.endDate}, ${input.monthlyAmount}, ${input.currencyCode}, 'DRAFT', ${input.note}, ${input.noteAr},
+            ${input.escalation?.kind ?? null}, ${input.escalation?.effectiveDate ?? null},
+            ${input.escalation?.cadence ?? null}, ${input.escalation?.stepPercent ?? null},
+            ${input.escalation?.stepAmount ?? null}, ${input.escalation?.indexFactor ?? null},
+            ${input.escalation?.indexSource ?? null})
   `);
   return (await findContractById(id))!;
 }
@@ -569,7 +602,30 @@ export async function patchContract(input: {
   cancelledAt?: Date;
   cancelReason?: string | null;
   renewedToContractId?: string;
+  /** PHASE-068 (W-327 — migration 0271): the escalation clause — an
+   * EXPLICIT null clears the clause (an undefined input leaves it);
+   * the whole seven-column family lands together (the clause-shape
+   * CHECKs at the schema floor). */
+  escalation?: {
+    kind: string | null;
+    effectiveDate: string | null;
+    cadence: string | null;
+    stepPercent: string | null;
+    stepAmount: string | null;
+    indexFactor: string | null;
+    indexSource: string | null;
+  } | null;
 }): Promise<void> {
+  // The escalation clause family lands together (an undefined input
+  // leaves every column; an explicit null clears the whole clause).
+  const esc = input.escalation;
+  const escKind = esc === undefined || esc === null ? null : esc.kind;
+  const escEffectiveDate = esc === undefined || esc === null ? null : esc.effectiveDate;
+  const escCadence = esc === undefined || esc === null ? null : esc.cadence;
+  const escStepPercent = esc === undefined || esc === null ? null : esc.stepPercent;
+  const escStepAmount = esc === undefined || esc === null ? null : esc.stepAmount;
+  const escIndexFactor = esc === undefined || esc === null ? null : esc.indexFactor;
+  const escIndexSource = esc === undefined || esc === null ? null : esc.indexSource;
   await tenantTx().execute(sql`
     UPDATE service_contracts SET
       title = COALESCE(${input.title ?? null}, title),
@@ -589,6 +645,18 @@ export async function patchContract(input: {
       cancel_reason = CASE WHEN ${input.cancelReason === undefined} THEN cancel_reason
                            ELSE ${input.cancelReason ?? null} END,
       renewed_to_contract_id = COALESCE(${input.renewedToContractId ?? null}, renewed_to_contract_id),
+      escalation_kind = CASE WHEN ${esc === undefined} THEN escalation_kind ELSE ${escKind} END,
+      escalation_effective_date = CASE WHEN ${esc === undefined} THEN escalation_effective_date
+                                       ELSE ${escEffectiveDate} END,
+      escalation_cadence = CASE WHEN ${esc === undefined} THEN escalation_cadence ELSE ${escCadence} END,
+      escalation_step_percent = CASE WHEN ${esc === undefined} THEN escalation_step_percent
+                                     ELSE ${escStepPercent} END,
+      escalation_step_amount = CASE WHEN ${esc === undefined} THEN escalation_step_amount
+                                    ELSE ${escStepAmount} END,
+      escalation_index_factor = CASE WHEN ${esc === undefined} THEN escalation_index_factor
+                                      ELSE ${escIndexFactor} END,
+      escalation_index_source = CASE WHEN ${esc === undefined} THEN escalation_index_source
+                                     ELSE ${escIndexSource} END,
       version = version + 1, updated_at = now()
     WHERE id = ${input.id}
   `);

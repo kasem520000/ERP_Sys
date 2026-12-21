@@ -1890,6 +1890,13 @@
       "when": 1797636000000,
       "tag": "0270_accrual_recurring_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 271,
+      "version": "7",
+      "when": 1797639600000,
+      "tag": "0271_subscription_escalation",
+      "breakpoints": true
     }
   ],
   "version": "7"

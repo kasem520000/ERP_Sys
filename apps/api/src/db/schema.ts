@@ -5931,6 +5931,22 @@ export const serviceContracts = pgTable(
     noteAr: text("note_ar"),
     activatedAt: timestamp("activated_at", { withTimezone: true, mode: "string" }),
     cancelledAt: timestamp("cancelled_at", { withTimezone: true, mode: "string" }),
+    // PHASE-068 (W-327 — T-09, migration 0271; the disclosed envelope
+    // expansion): the effective-dated price-escalation clause columns —
+    // ONE clause per contract (FIXED_STEP a % or absolute step at each
+    // anniversary/period · INDEXED the sourced user-supplied factor,
+    // never a fabricated rate). All NULL = no clause; the clause
+    // re-prices the PLANNED schedule tail FUTURE-ONLY (the D-05
+    // amendment law — posted INVOICED history never rewritten) and the
+    // RENEWED copy carries the ladder-escalated prices (the OQ-002
+    // discipline: no price-table mutation, the copy is NEW rows).
+    escalationKind: varchar("escalation_kind", { length: 20 }),
+    escalationEffectiveDate: date("escalation_effective_date"),
+    escalationCadence: varchar("escalation_cadence", { length: 20 }),
+    escalationStepPercent: numeric("escalation_step_percent", { precision: 9, scale: 6 }),
+    escalationStepAmount: numeric("escalation_step_amount", { precision: 19, scale: 4 }),
+    escalationIndexFactor: numeric("escalation_index_factor", { precision: 12, scale: 6 }),
+    escalationIndexSource: varchar("escalation_index_source", { length: 200 }),
   },
   (table) => [
     uniqueIndex("uq_service_contracts_id_tenant").on(table.id, table.tenantId),

@@ -1,0 +1,61 @@
+# PHASE-068 W-327 — SUBSCRIPTION DEPTH (T-09, CR-44) — THE GATES LOG
+# Parent head 359c99fc (W-326) · the W-327 payload held uncommitted in the working tree · every verdict from a live same-session run
+
+[1] THE NEW UNIT SPEC — subscription-depth.spec.ts (cd apps/api; pnpm vitest run src/modules/crm/__tests__/subscription-depth.spec.ts)
+    VERDICT: GREEN — Test Files 1 passed (1) · Tests 14 passed (14) · zero failures, zero skips
+    PARSED: Tests 14/14 GREEN (first-run green, no repair round needed)
+
+[2] THE BOOT PROBE — w327-boot-probe.spec.ts (find apps/api/src -name "w327-boot-probe*")
+    FOUND at apps/api/src/__db__/w327-boot-probe.spec.ts · invocation: pnpm vitest run --config vitest.db.config.ts src/__db__/w327-boot-probe.spec.ts
+    (the probe lives under src/__db__/, excluded by the default vitest include's exclude pattern — the DB config is the correct harness, NOT a payload repair)
+    VERDICT: GREEN — Test Files 1 passed (1) · Tests 1 passed (1)
+    PARSED: Tests 1/1 GREEN ("W-327 metadata probe > paramtypes of several classes under the vitest pipeline" 2212ms, first-run green)
+
+[3] THE FAST CLIs (repo root; pnpm check:permissions-drift && pnpm check:id-ledger && pnpm docs:validate && pnpm check:i18n-parity)
+    [3a] permissions-drift: "[permissions-drift] OK — matrix 512 keys, seed 512 keys" → VERDICT: GREEN (512 = 512)
+    [3b] id-ledger: "implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)" + "0 errors, 0 warning(s) — OK" → VERDICT: GREEN
+    [3c] docs:validate: "35/35 checks passed." EXIT=0 → VERDICT: GREEN (35/35)
+    [3d] i18n-parity: "== i18n key parity: ar=12267 keys, en=12267 keys ==" + "ar/en catalogs at 100% key parity; no empty values." EXIT=0 → VERDICT: GREEN (12,267 = 12,267)
+    PARSED: ALL FOUR GREEN — 512=512 · 0 errors 0 warnings · 35/35 · 12,267 (every expected number matched, first-run green)
+
+[4] THE PIN SWEEP — jofotara.spec.ts (cd apps/api; pnpm vitest run src/modules/localization/__tests__/jofotara.spec.ts)
+    VERDICT: GREEN — Test Files 1 passed (1) · Tests 17 passed (17)
+    PARSED: the 2,020 pin GREEN — expect(ROUTE_PERMISSIONS).toHaveLength(2_020) asserted inside the spec (the W-327 re-anchor 2,014 → 2,020, the subscription-depth family's SIX routes, dated 2026-12-21); pin-site census at this tree: 27 files at toHaveLength(2_020), zero stragglers at 2_014
+
+[5] LINT TOUCHED (cd apps/api; pnpm eslint <the 8 new files + the 8 modified crm/route-permissions/schema/migrations files>)
+    FILES: 8 new (w327-boot-probe.spec · subscription-depth.spec · escalation-service · usage-service · escalation-ladder · subscription-errors · subscription-usage.store · subscription-depth.controller) + 8 modified (crm/billing-run-service · crm/contract-service · crm.module · crm/crm.store · infra/auth/route-permissions · db/schema · infra/db/migrations · infra/db/migrations.spec)
+    FIRST RUN: RED — 1 problem (1 error): escalation-ladder.ts:183 'Math.floor' restricted (ADR-0009 no-restricted-properties: floating-point rounding forbidden)
+    ONE REPAIR ROUND (trivial, in-place): escalation-ladder.ts escalationStepsUpTo — Math.floor(months / cadenceMonths) + 1 → new Decimal(months).div(cadenceMonths).floor().toNumber() + 1 (the free-goods-service precedent shape — the integer step count rides the Decimal floor)
+    RE-RUN: VERDICT: GREEN — zero problems (exit 0, no output) across ALL 16 touched files
+    RE-PROOF: the unit spec re-run after the repair — 14/14 GREEN (the ladder behavior unchanged)
+
+[6] TYPECHECK (cd apps/api; NODE_OPTIONS=--max-old-space-size=2560 pnpm typecheck)
+    VERDICT: GREEN — tsc --noEmit -p tsconfig.json EXIT=0, zero errors (the heap-2560 memory law; first-run green after the [5] repair)
+
+[7] THE CHAIN-FROM-ZERO PROOF (cd /home/z/ERP_Sys && node audit-evidence/phase068-w327/chain-from-zero-w327.mjs)
+    VERDICT: GREEN — EXIT=0, SCRATCH_STOPPED exit=0 (two consecutive clean runs — first run's tail verified exit 0, second run's proof lines captured below)
+    [chain-run-1] CHAIN_271_APPLIED — schema_version=271 · journal=271 (applied === journalCount === schema_version === 271, the drizzle-kit migrate from zero over the FULL chain)
+    [chain-run-1] 0271 escalation columns live: 7/7 (ALL SEVEN — additive on service_contracts) · CHECKs 5/5 · index=1 (the seven escalation columns + the five clause-shape CHECKs + the partial escalation index, verified live)
+    [chain-run-1] 0270 grants (0271 adds NO keys): permissions_total=512 · nine_keys=9 · owner=9 · accountant=9 · sales=4 · viewer=2 · platform_admin=0 (the drift stays 512)
+    [chain-run-1] flags: starter=[] · business=[accounting.accrual_engine,sales.recurring_billing,sales.subscriptions_depth] · enterprise=[accounting.accrual_engine,sales.recurring_billing,sales.subscriptions_depth]
+    [chain-run-1] 068 tables live: 7/7 (ALL SEVEN)
+    [chain-run-1] entity catalog: 535 documented tables (the live ENTITY_CATALOG.md row count — check-rls's own source)
+    [chain-run-1] [check-rls] exit=0 :: "[check-rls] OK — 535 catalog tables"
+    PARSED: CHAIN_271_APPLIED — the 271-migration chain boots from zero on a scratch embedded PG; every harness assertion passed (first-run green, NO harness fix needed — port base 16115 clean)
+
+[8] THE COLOCATED DB FAMILY (cd apps/api; pnpm vitest run --config vitest.db.config.ts src/__db__/crm/billing.spec.ts src/__db__/crm/deferral.spec.ts)
+    FIRST RUN: RED — the run crashes at the specs' fixture-graph AppModule boot, zero tests executed, NO parsed summary (the vitest worker dies: "Unhandled Rejection: Error: Channel closed" → ERR_IPC_CHANNEL_CLOSED, exit 1)
+    FAILURE DETAIL: [Nest] ERROR [ExceptionHandler] UndefinedDependencyException: Nest can't resolve dependencies of the SupplierInvoiceService (AuditService, ?, +, +, +, +, SupplierPrepaidRoutingService). Please make sure that the argument at index [1] is available in the current module.
+    ROOT CAUSE (proven by this wave's own boot probe, gate [2]'s PROBE output): design:paramtypes is EMPTY for the service classes under the vitest DB pipeline — "PROBE supplier.SupplierInvoiceService: [] · posting.PostingService: [] · numbering.NumberingService: [] · contract.ContractService: []" — so Nest cannot resolve every plain-type constructor param (index [1] PostingService the first); both specs' top-level beforeAll boots the FULL AppModule (the fixture id graph), so the whole file dies before any row runs.
+    EXONERATION EXPERIMENT (run in-session, then the payload RESTORED): git stash push -u → clean HEAD 359c99fc (the W-326 final tree, status 0 entries) → pnpm vitest run --config vitest.db.config.ts src/__db__/crm/contracts.spec.ts (a file UNMODIFIED by W-327, same AppModule boot) → THE IDENTICAL FAILURE (same UndefinedDependencyException, exit 1) → git stash pop → payload fully restored (stash list 0 · status 48/48 entries, the gates log + the [5] repair verified intact). VERDICT: the failure is PRE-EXISTING at HEAD — NOT introduced by the W-327 payload.
+    ONE REPAIR ATTEMPT (environmental, the only trivial candidate): cleared the vitest transform cache (rm -rf apps/api/node_modules/.vite) → re-run → THE IDENTICAL FAILURE → RED stands.
+    COUNTER-EVIDENCE the embedded-PG harness itself is healthy in the same session: the committed W-326 DB spec src/__db__/sales/standing-orders.db.spec.ts (store-level, no AppModule boot) ran GREEN 3/3 under the same DB config.
+    PARSED VERDICT: RED — billing.spec + deferral.spec CANNOT execute in this environment (pre-existing full-AppModule DB-boot drift at HEAD; disclosed honestly, NOT a W-327 payload defect; needs a pipeline-level fix outside this gates run's scope)
+
+[9] THE CRM REPORTING DB SPEC (cd apps/api; pnpm vitest run --config vitest.db.config.ts src/__db__/reporting/industry-019.spec.ts)
+    VERDICT: GREEN — Test Files 1 passed (1) · Tests 11 passed (11) · exit 0 (the payload's +9-line manual-construction update rides the store-level graph, no full-AppModule boot)
+    PARSED: 11/11 GREEN (first-run green)
+
+== FINAL STATE: GREEN-WITH-DISCLOSURES ==
+GATES [1]-[7], [9] GREEN (8/9). GATE [8] RED — the colocated DB family (crm billing + deferral) cannot execute: the full-AppModule DB boot fails on the pre-existing design:paramtypes pipeline drift, PROVEN pre-existing at clean HEAD 359c99fc via the in-session stash/restore exoneration experiment (the identical failure on the W-327-unmodified contracts.spec.ts), one environmental repair attempt (vitest cache clear) tried and re-failed. The W-327 payload itself is exonerated for [8]; the embedded-PG harness counter-proven healthy (standing-orders.db.spec 3/3 green in the same session). NOT production approval — تسليم لا قبول.
+

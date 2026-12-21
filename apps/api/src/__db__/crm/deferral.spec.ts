@@ -21,6 +21,10 @@ import { SettlementCore } from "../../modules/treasury/application/fx-settlement
 import { SalesInvoiceService } from "../../modules/sales/application/invoices";
 import { ContractService } from "../../modules/crm/application/contract-service";
 import { BillingRunService } from "../../modules/crm/application/billing-run-service";
+// PHASE-068 (W-327 — T-09): the metered-usage engine — the billing run's
+// own rating arm (D-07 — the constructor gained the collaborator in the
+// SAME increment; the spec graphs construct it exactly as CrmModule does).
+import { UsageService } from "../../modules/crm/application/usage-service";
 import { DeferralService } from "../../modules/crm/application/deferral-service";
 import { InboxService } from "../../modules/notifications/application/inbox-service";
 import * as accountingStore from "../../modules/accounting/infrastructure/accounting.store";
@@ -73,7 +77,10 @@ const treasuryAccounts = new AccountService(audit);
 const receipts = new ReceiptService(audit, new SettlementCore(audit, posting, numbering));
 const inbox = new InboxService();
 const deferral = new DeferralService(audit, posting, inbox);
-const billingRuns = new BillingRunService(audit, salesInvoices, contracts, resolveConfig);
+// PHASE-068 (W-327 — T-09): the rating arm's collaborator (D-07 — the metered
+// usage engine over the 0269 register; constructed exactly as CrmModule wires it).
+const usage = new UsageService(audit);
+const billingRuns = new BillingRunService(audit, salesInvoices, contracts, resolveConfig, usage);
 
 // §18 lesson 6: the port wired on the spec's OWN instance — the CrmModule
 // constructor's exact wiring — or the release never fires under test.

@@ -10,6 +10,13 @@ import { SalesInvoiceService, POLICY_ACTOR_ID } from "../../sales/application/in
 import { requireTenantContext, withTenant } from "../../../infra/db/tenant-context";
 import { listActiveTenantIds } from "../../../infra/jobs/system-tenants";
 import { ContractService } from "./contract-service";
+// PHASE-068 (W-327 — T-09, CR-44): the metered-usage engine (D-07 — the
+// METERED RATING FLOOR, BR-120) — the billing run's own rating arm
+// (the service-contract cluster EXTENDED, never re-implemented: the
+// rating rides THE SCHEDULED INVOICE'S BILLING RUN, the plan's own
+// binding — never a second invoice-creation path).
+import { UsageService } from "./usage-service";
+import type { UsageRatedVerdict } from "./usage-service";
 import { ContractInputInvalidError } from "../domain/crm-errors";
 import * as store from "../infrastructure/crm.store";
 
@@ -94,6 +101,22 @@ export interface BillingRunResult {
     entryDate: string;
     hours: string;
   }[];
+  /** PHASE-068 (W-327 — T-09, D-07/BR-120): the metered rating fold —
+   * what rated INTO the scheduled invoices (each verdict: the events
+   * count + the metered line's quantity × the plan line's unit price
+   * + the line net through the standard invoice arithmetic). */
+  usageRated: readonly UsageRatedVerdict[];
+  /** The unrated queue (never a guessed rate — D-07/BR-120): the
+   * UNRATED events left standing after the run, each with its honest
+   * reason (the queue board's own fold). */
+  usageQueue: readonly {
+    contractId: string;
+    eventId: string;
+    feeItemId: string;
+    occurredAt: string;
+    code: string;
+    message: string;
+  }[];
 }
 
 /** The tenant-wide dry-run (§5 preview — read-only, no rows written). */
@@ -113,6 +136,10 @@ export class BillingRunService {
     @Inject(ContractService) private readonly contracts: ContractService,
     @Inject(RESOLVE_EFFECTIVE_CONFIG_SERVICE)
     private readonly resolveConfig: ResolveEffectiveConfigService,
+    // PHASE-068 (W-327 — T-09): the metered rating arm (D-07 — the
+    // rating INTO the scheduled invoice's lines, ONLY against a priced
+    // plan line; unrated usage queues, never a guess).
+    @Inject(UsageService) private readonly usage: UsageService,
   ) {}
 
   /**
@@ -163,6 +190,9 @@ export class BillingRunService {
       entryDate: string;
       hours: string;
     }[] = [];
+    // PHASE-068 (W-327 — T-09, D-07/BR-120): the metered rating fold.
+    const usageRated: UsageRatedVerdict[] = [];
+    const usageQueue: BillingRunResult["usageQueue"][number][] = [];
     let contractsScanned = 0;
     let firstDraftId: string | undefined;
     let firstContractId: string | undefined;
@@ -228,6 +258,32 @@ export class BillingRunService {
           });
         }
 
+        // PHASE-068 (W-327 — T-09, D-07/BR-120): **THE METERED RATING
+        // ARM** — the due entry IS the priced plan line when its amount
+        // is NOT NULL: the period's UNRATED usage for the same fee item
+        // rates INTO this scheduled invoice as ONE metered line (qty = Σ
+        // quantity, unitPrice = the plan line's price — the rated amount
+        // = quantity × the line's unit price, the house precision law
+        // through the standard create's own arithmetic). Usage without a
+        // priced line NEVER rates here — it queues (the fold below).
+        const usagePlan = await this.usage.planRatingForEntry(contract, entry);
+        if (usagePlan !== undefined) {
+          lines.push({
+            itemId: usagePlan.line.feeItemId,
+            accountId: null,
+            deliveryLineId: null,
+            description: usagePlan.line.description,
+            descriptionAr: usagePlan.line.descriptionAr,
+            qty: usagePlan.line.qty,
+            unitPrice: usagePlan.line.unitPrice,
+            discountAmount: null,
+            taxCodeId: (await store.findItemTaxCodeForCrm(usagePlan.line.feeItemId)) ?? null,
+            batchId: null,
+            serialIds: null,
+            note: null,
+          });
+        }
+
         // Per-entry SAVEPOINT: a concurrent duplicate (the guard's partial
         // uniques) rolls back to here — discarding exactly this draft — and
         // is recorded; any other failure rethrows (fail-closed run).
@@ -267,6 +323,37 @@ export class BillingRunService {
               if (skippedSlips.has(slip.id)) continue;
               await store.markTimeEntryBilled({ id: slip.id, billedInvoiceId: invoice.id });
             }
+          }
+          // PHASE-068 (W-327 — T-09): **THE RATED STAMP** — the metered
+          // line landed through the standard create; the events stamp
+          // RATED + the rated-line link + rated_at (the guarded
+          // append-only terminal) with an audit event on every rating
+          // act — inside the same per-entry SAVEPOINT (a duplicate
+          // invoice rolls the stamp back with it — zero residue).
+          if (usagePlan !== undefined) {
+            const created = await this.invoices.findWithLines(invoice.id);
+            // The metered line rides AFTER the plan's own would-invoice
+            // lines (the append order above); the defensive floor refuses
+            // to guess a wrong line (fail-closed, never a mislink).
+            const usageLine = created.lines[item.wouldInvoice.length];
+            if (
+              usageLine === undefined ||
+              usageLine.itemId !== usagePlan.line.feeItemId ||
+              usageLine.qty !== usagePlan.line.qty
+            ) {
+              throw new ContractInputInvalidError(
+                `the metered usage line is missing on contract invoice ${invoice.id} — the rating stamp refuses to guess its line`,
+              );
+            }
+            usageRated.push(
+              await this.usage.completeRating(input.actorId, usagePlan, {
+                contractId: contract.id,
+                invoiceId: invoice.id,
+                invoiceLineId: usageLine.id,
+                invoiceLineNet: usageLine.netAmount,
+                periodKey: entry.periodKey,
+              }),
+            );
           }
           let status = invoice.status;
           if (!approvalRequired) {
@@ -312,6 +399,22 @@ export class BillingRunService {
         }
         await tx.execute(sql`RELEASE SAVEPOINT crm_billing_entry`);
       }
+
+      // PHASE-068 (W-327 — T-09, D-07/BR-120): **THE UNRATED QUEUE
+      // FOLD** — the contract's events left UNRATED after the run,
+      // each with its honest reason (never a guessed rate: an unpriced
+      // covering line, a plan line that does not cover the event, a
+      // period already invoiced — the queue board's own verdicts).
+      for (const queued of await this.usage.queueForContract(contract.id)) {
+        usageQueue.push({
+          contractId: contract.id,
+          eventId: queued.event.id,
+          feeItemId: queued.event.feeItemId,
+          occurredAt: queued.event.occurredAt,
+          code: queued.queueReason?.code ?? "AWAITING_BILLING_RUN",
+          message: queued.queueReason?.message ?? "",
+        });
+      }
     }
 
     await this.audit.record({
@@ -327,10 +430,23 @@ export class BillingRunService {
         skippedDuplicate: skippedDuplicate.length,
         needsNarrative: needsNarrative.length,
         drafts: draftsCreated.map((draft) => draft.invoiceId),
+        // PHASE-068 (W-327 — T-09): the metered rating fold on the run's
+        // own summary audit (what rated + what queued and why).
+        usageEventsRated: usageRated.reduce((sum, verdict) => sum + verdict.eventsRated, 0),
+        usageQueued: usageQueue.length,
       },
     });
 
-    return { asOf, contractsScanned, draftsCreated, skippedLocked, skippedDuplicate, needsNarrative };
+    return {
+      asOf,
+      contractsScanned,
+      draftsCreated,
+      skippedLocked,
+      skippedDuplicate,
+      needsNarrative,
+      usageRated,
+      usageQueue,
+    };
   }
 
   /**

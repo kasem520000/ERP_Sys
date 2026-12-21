@@ -729,6 +729,21 @@ import {
   StandingOrderStatusInvalidError,
   StandingOrderWindowExpiredError,
 } from "../../modules/sales/domain/standing-order/standing-order-errors";
+// PHASE-068 (W-327 — T-09, CR-44): the subscription-depth family's typed
+// taxonomy — the usage/escalation/repricing input floors (422) + the
+// usage event's A7 not-found (404) + **THE ESCALATION CONTRACT-STATE
+// GUARD** (409 — the clause amends a LIVE subscription: an ACTIVE
+// contract only; a DRAFT's prices edit through the shipped update
+// path, a terminal contract never escalates) + **THE RENEWAL-REPRICING
+// REFUSAL** (422 — the reprice flag on a contract carrying NO clause:
+// never a guessed factor). The unrated queue is NEVER an error — it is
+// the register's own honest state (D-07/BR-120).
+import {
+  SubscriptionInputInvalidError,
+  UsageEventNotFoundError,
+  EscalationContractStateError,
+  RenewalRepricingUnavailableError,
+} from "../../modules/crm/domain/subscription-depth/subscription-errors";
 import {
   PurchasingDocumentStateError,
   PurchaseRequestNotFoundError,
@@ -1793,7 +1808,10 @@ function domainStatus(error: DomainError): number {
     error instanceof RecurringTemplateNotFoundError ||
     // PHASE-068 (W-326 — T-08): the customer standing-order register (the
     // 0268 §3 walk) — the same A7 parity class.
-    error instanceof StandingOrderNotFoundError
+    error instanceof StandingOrderNotFoundError ||
+    // PHASE-068 (W-327 — T-09): the subscription metered-usage register
+    // (the 0269 walk) — the same A7 parity class.
+    error instanceof UsageEventNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2334,6 +2352,14 @@ function domainStatus(error: DomainError): number {
   ) {
     return HttpStatus.CONFLICT;
   }
+  // PHASE-068 (W-327 — T-09): the subscription-depth family's conflict
+  // class (409) — **THE ESCALATION CONTRACT-STATE GUARD** (the clause
+  // amends a LIVE subscription: an ACTIVE contract only — a DRAFT's
+  // prices edit through the shipped update path, a terminal contract
+  // never escalates).
+  if (error instanceof EscalationContractStateError) {
+    return HttpStatus.CONFLICT;
+  }
   // PHASE-068 (W-320 — T-02): the engine's input floors (422) — the
   // authoring shape + **THE COMPLETENESS LAW** (Σ the period grid must
   // equal the schedule amount EXACTLY — the typed refusal otherwise,
@@ -2362,6 +2388,19 @@ function domainStatus(error: DomainError): number {
   // release-act preconditions (the asOf shape, the branch/warehouse
   // floors, the board filters).
   if (error instanceof StandingOrderInputInvalidError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-068 (W-327 — T-09): the subscription-depth family's input
+  // floors (422) — the usage-ingestion shape (the contract/fee-item
+  // existence, the timestamp, the quantity/unit pair) + the escalation
+  // clause shape (the FIXED_STEP exactly-one-step law + the INDEXED
+  // sourced-factor law) + **THE RENEWAL-REPRICING REFUSAL** (the
+  // reprice flag on a contract carrying NO clause — never a guessed
+  // factor).
+  if (
+    error instanceof SubscriptionInputInvalidError ||
+    error instanceof RenewalRepricingUnavailableError
+  ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   if (

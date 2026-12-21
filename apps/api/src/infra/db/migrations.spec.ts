@@ -1031,7 +1031,19 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // posting rides the standing accounting keys] · SALES the FOUR
     // sales.* manage keys · VIEWER the TWO read keys). The pin-site
     // law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0270_accrual_recurring_grants");
+    // PHASE-068 (W-327 — T-09, CR-44): 0271 the subscription
+    // escalation-clause slot — THE DISCLOSED ENVELOPE EXPANSION (the
+    // plan-time D-01 envelope was four slots 0267…0270 with a follow-on
+    // authorized only for the key-shape-correction class; the
+    // escalation clause had NO structural home among the D-02 seven —
+    // the W-327 writer takes the next slot ADDITIVELY): the seven
+    // clause columns on the EXISTING catalogued `service_contracts`
+    // register (FIXED_STEP % or absolute step at each
+    // anniversary/period · INDEXED the sourced user-supplied factor —
+    // never a fabricated rate; the clause-shape CHECK floors at the
+    // schema level); every existing row lands all-NULL — the catalog
+    // 535 · the registry 497 · the drift 512 ALL UNCHANGED.
+    expect(files.at(-1)?.tag).toBe("0271_subscription_escalation");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

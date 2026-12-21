@@ -1973,6 +1973,20 @@ export const MIGRATIONS: readonly string[] = [
   "0268_recurring_commerce",
   "0269_usage_balances",
   "0270_accrual_recurring_grants",
+  // PHASE-068 (W-327 — T-09, CR-44, the disclosed envelope expansion):
+  // the subscription escalation-clause slot — ADDITIVE COLUMNS ONLY on
+  // the catalogued `service_contracts` register (the 012/019 cluster
+  // extended, never re-implemented; FIXED_STEP % or absolute step at
+  // each anniversary/period · INDEXED the sourced user-supplied factor
+  // — never a fabricated rate). The master plan's D-01 envelope was
+  // four slots (0267…0270) with a follow-on authorized only for the
+  // key-shape-correction class; the escalation clause had NO
+  // structural home among the D-02 seven, so the W-327 writer takes
+  // slot 0271 additively — the catalog 535, the registry 497 and the
+  // drift 512 ALL UNCHANGED (the additive-columns note rides the
+  // existing catalog row; the disclosure at the migration head AND the
+  // wave's commit). See 0271_subscription_escalation.sql.
+  "0271_subscription_escalation",
 ];
 
 /**

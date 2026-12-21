@@ -20,6 +20,16 @@ import {
   ContractStateError,
   ContractTermInvalidError,
 } from "../domain/crm-errors";
+// PHASE-068 (W-327 — T-09, CR-44): the subscription-depth family's own
+// domain — the escalation ladder (the pure pricing law) + the renewal
+// repricing's typed refusal (the copy flow EXTENDED, never a second
+// renewal path).
+import {
+  escalatedPriceAt,
+  escalationStepsUpTo,
+} from "../domain/subscription-depth/escalation-ladder";
+import { RenewalRepricingUnavailableError } from "../domain/subscription-depth/subscription-errors";
+import { clauseOf } from "./escalation-service";
 
 /**
  * Contract service (PHASE-019 T46; MASTER-PLAN §4): the service-contract
@@ -433,9 +443,26 @@ export class ContractService {
 
   // -- renew (a NEW DRAFT copy + the RENEWED link) ---------------------------------
 
+  /**
+   * PHASE-068 (W-327 — T-09): the renewal input's `reprice` flag —
+   * when true, the copy's prices = the old term's × the contract's
+   * escalation-clause ladder at the new term's start (the extension of
+   * THIS copy flow, never a second renewal path; the shipped behavior
+   * byte-identical when the flag is absent/false).
+   */
   async renew(
     id: string,
-    input: { startDate?: string; endDate?: string; note?: string | null; actorId: string | null },
+    input: {
+      startDate?: string;
+      endDate?: string;
+      note?: string | null;
+      actorId: string | null;
+      /** PHASE-068 (W-327 — T-09): reprice the copy per the escalation
+       * rules (the new term's prices = the old term's × the ladder at
+       * the new term's start); a typed refusal when the contract
+       * carries no clause — never a guessed factor. */
+      reprice?: boolean;
+    },
   ): Promise<{ renewed: ContractRead; renewal: ContractRead }> {
     const old = await this.requireContract(id);
     if (old.status !== "ACTIVE") {
@@ -455,8 +482,26 @@ export class ContractService {
       throw new ContractTermInvalidError(`renewal end ${endDate} precedes start ${startDate}`);
     }
 
-    // The copy: same partner/project/title/scope/fee model/monthly amount/
-    // currency; DRAFT (no CT number until its own activation).
+    // PHASE-068 (W-327 — T-09): THE REPRICING LADDER — the clause must
+    // exist when repricing is asked for (the typed refusal, never a
+    // guessed factor); the ladder applies at the NEW TERM's start (one
+    // application of the escalation rules — the plan's own letter).
+    const clause = clauseOf(old);
+    if (input.reprice === true && clause === null) {
+      throw new RenewalRepricingUnavailableError({ contractId: old.id, contractNo: old.contractNo });
+    }
+    const repriceMonthly =
+      clause !== null && input.reprice === true && old.monthlyAmount !== null
+        ? escalatedPriceAt(clause, old.monthlyAmount, startDate)
+        : old.monthlyAmount;
+
+    // The copy: same partner/project/title/scope/fee model/currency;
+    // the monthly amount at the LADDER-ESCALATED price when repricing
+    // (the old term's base otherwise); DRAFT (no CT number until its
+    // own activation); the escalation clause CARRIES to the copy (the
+    // subscription's escalation continues — provenance + the NEXT
+    // renewal's own ladder; the copy's grid already carries the
+    // escalated prices).
     const copy = await store.insertContract({
       partnerId: old.partnerId,
       projectId: old.projectId,
@@ -466,17 +511,20 @@ export class ContractService {
       feeModel: old.feeModel,
       startDate,
       endDate,
-      monthlyAmount: old.monthlyAmount,
+      monthlyAmount: repriceMonthly,
       currencyCode: old.currencyCode,
       note: input.note !== undefined ? input.note : old.note,
       noteAr: old.noteAr,
       actorId: input.actorId,
+      escalation: clause,
     });
 
     // Milestone carry-over: the old contract's LIVE (PLANNED) milestone
     // lines with dates shifted by the term offset (deterministic); the fee
     // item rides each row. RETAINER/HOURLY grids re-expand on the fresh
-    // term through applySchedule below.
+    // term through applySchedule below. PHASE-068 (W-327): when
+    // repricing, each carried milestone's price = the old term's × the
+    // ladder at the new term's start (one application).
     const offset = daysBetween(old.startDate, startDate);
     const oldGrid = await store.listScheduleByContract(old.id);
     const carriedMilestones = oldGrid
@@ -485,7 +533,10 @@ export class ContractService {
         label: row.milestoneLabel!,
         labelAr: row.milestoneLabelAr,
         dueDate: addDaysIso(row.billDate, offset),
-        amount: row.amount ?? "0.0000",
+        amount:
+          clause !== null && input.reprice === true
+            ? escalatedPriceAt(clause, row.amount ?? "0.0000", startDate)
+            : row.amount ?? "0.0000",
         feeItemId: row.feeItemId,
       }));
 
@@ -499,7 +550,7 @@ export class ContractService {
           }
         : {
             feeModel: old.feeModel as "RETAINER" | "HOURLY",
-            monthlyAmount: old.monthlyAmount,
+            monthlyAmount: repriceMonthly,
             effectiveFeeItemId: oldGrid[0]?.feeItemId ?? "",
             milestones: undefined,
           };
@@ -528,6 +579,21 @@ export class ContractService {
         renewedFromContractNo: old.contractNo,
         startDate: copyAfter.startDate,
         endDate: copyAfter.endDate,
+        // PHASE-068 (W-327 — T-09): the repricing facts on the copy act's
+        // own audit row (one renewal path, extended — never a second).
+        ...(input.reprice === true && clause !== null
+          ? {
+              reprice: {
+                applied: true,
+                kind: clause.kind,
+                effectiveDate: clause.effectiveDate,
+                stepsAtTermStart: escalationStepsUpTo(clause, startDate),
+                monthlyAmountBefore: old.monthlyAmount,
+                monthlyAmountAfter: copyAfter.monthlyAmount,
+                milestonesRepriced: old.feeModel === "MILESTONES" ? carriedMilestones.length : 0,
+              },
+            }
+          : {}),
       },
     });
     return { renewed: withDerivedExpiry(renewedAfter), renewal: withDerivedExpiry(copyAfter) };

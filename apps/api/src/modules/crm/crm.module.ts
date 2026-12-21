@@ -15,6 +15,12 @@ import { ActivityService } from "./application/activity-service";
 import { ContractService } from "./application/contract-service";
 import { TimeEntryService } from "./application/time-entry-service";
 import { BillingRunService } from "./application/billing-run-service";
+// PHASE-068 (W-327 — T-09, CR-44): the subscription-depth family — the
+// metered-usage engine (D-07/BR-120) + the escalation-clause engine over
+// the 0269/0271 registers (the service-contract cluster EXTENDED,
+// never re-implemented — the fences §8 law).
+import { UsageService } from "./application/usage-service";
+import { EscalationService } from "./application/escalation-service";
 import { DeferralService } from "./application/deferral-service";
 import { ServiceOrderService } from "./application/service-order-service";
 import { ServiceOrderPosting } from "./application/service-order-posting";
@@ -57,6 +63,12 @@ import { ForecastsController } from "./presentation/forecasts.controller";
 // partners.credit_scoring key.
 import { CreditScoringController } from "./presentation/credit-scoring.controller";
 import { CreditScoringService } from "./application/credit-scoring-service";
+// PHASE-068 (W-327 — T-09): the subscription-depth console routes (the
+// 0270-seeded sales.usage.manage + sales.subscriptions.manage keys; the
+// sales.subscriptions_depth family flag — the W-187 credit-scoring
+// placement precedent: the family lives in the CRM module it extends,
+// the routes ride the SALES prefix).
+import { SubscriptionDepthController } from "./presentation/subscription-depth.controller";
 import { registerCreditScoringSweepJob } from "./infrastructure/credit-scoring-sweep.job";
 import * as store from "./infrastructure/crm.store";
 
@@ -156,6 +168,10 @@ export interface CrmContractBillingRunJobPayload {
     // score register + the append-only history + the compute act + the
     // bounded sweep, on the sales family prefix (the W-185 settlement).
     CreditScoringController,
+    // PHASE-068 (W-327 — T-09): the subscription-depth routes — the usage
+    // ingestion + the unrated queue board + the escalation authoring +
+    // the renewal-with-repricing (the RENEWED copy flow extended).
+    SubscriptionDepthController,
   ],
   providers: [
     LeadService,
@@ -189,6 +205,12 @@ export interface CrmContractBillingRunJobPayload {
     // through the 039 DunningService.recordReview path — never a second
     // write path) on the 0206-seeded partners.credit_scoring key.
     CreditScoringService,
+    // PHASE-068 (W-327 — T-09, CR-44): the subscription-depth family —
+    // the metered-usage engine (the ingestion + the unrated queue board
+    // + the rating arm the billing run calls) + the escalation-clause
+    // engine (the authoring + the future-only tail re-price).
+    UsageService,
+    EscalationService,
   ],
   exports: [LeadService, TaskService, ActivityService, ContractService, TimeEntryService, BillingRunService, WbsService, ProjectActualsService, ProjectBudgetService, EvmService, ChangeOrderService, Ias23Service, SubcontractService, RetentionService, ProgressBillingService],
 })

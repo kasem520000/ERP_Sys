@@ -12635,6 +12635,80 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/standing-order-releases",
     permission: "sales.standing-orders.manage",
   },
+  // PHASE-068 (W-327 — T-09, CR-44, dated 2026-12-21): THE SUBSCRIPTION
+  // DEPTH (the master plan's W-327 row: «the usage_events register + the
+  // rating into invoice lines only against priced plan lines (D-07/
+  // BR-120) + the escalation clauses (indexed or fixed-step,
+  // effective-dated) + the renewal repricing (extending the RENEWED
+  // contract-copy flow) + the API + the specs»; the service-contract
+  // cluster (012/019) EXTENDED, never re-implemented — the fences §8
+  // law; the usage register is the W-319 0269
+  // subscription_usage_events): POST /api/v1/sales/usage-events —
+  // **THE INGESTION ACT** (an UNRATED metered-usage event lands:
+  // contract + the metered fee item + the event timestamp + the
+  // quantity/unit pair; NO price ever rides the event — the register's
+  // own shape, an event can never self-rate) · GET /api/v1/sales/
+  // usage-events — **THE REGISTER BOARD + THE UNRATED QUEUE** (every
+  // UNRATED row carries its honest reason: awaiting the covering
+  // period's billing run · the covering plan line is UNPRICED [the
+  // HOURLY amount-NULL shape] · no plan line covers the event · the
+  // covering line already INVOICED — late usage never re-rates a
+  // posted period) · GET /usage-events/:id — **THE EVENT READ** (the
+  // rated shape — the rated-line link + rated_at — or its queue
+  // reason) · POST /api/v1/sales/contracts/:id/escalation — **THE
+  // ESCALATION AUTHORING** (one effective-dated clause per contract —
+  // FIXED_STEP a % or absolute step at each ANNUAL anniversary or
+  // PERIOD boundary · INDEXED the sourced user-supplied factor, never
+  // a fabricated index number; the act re-prices the PLANNED tail
+  // future-only, posted INVOICED history never rewritten — the D-05
+  // law) · GET /contracts/:id/escalation — **THE CLAUSE READ** (the
+  // stored clause + the priced tail fold) · POST /api/v1/sales/
+  // contracts/:id/renew-with-repricing — **THE RENEWAL WITH REPRICING**
+  // (the shipped RENEWED copy flow EXTENDED — the copy's prices = the
+  // old term's × the escalation ladder at the new term's start; the
+  // original's posted history untouched; a typed refusal when the
+  // contract carries no clause — never a guessed factor). THE RATING
+  // ACT itself rides the scheduled invoice's billing run (the plan's
+  // own binding: the run's due PLANNED schedule entry IS the priced
+  // plan line, its amount the unit price, the rated amount = quantity
+  // × the line's unit price; unrated usage queues, never a guess —
+  // D-07/BR-120; the audit events on every rating act). Every route
+  // rides the 0270-seeded family flag sales.subscriptions_depth + the
+  // 0270-seeded family keys sales.usage.manage /
+  // sales.subscriptions.manage (the keys CONSUMED, never re-registered,
+  // the drift 512 stays). ROUTE_PERMISSIONS 2,014 → 2,020 (+6 — this
+  // wave's family band; the standing pin sites re-anchored in the
+  // SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/sales/usage-events",
+    permission: "sales.usage.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/usage-events",
+    permission: "sales.usage.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/usage-events/:id",
+    permission: "sales.usage.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/contracts/:id/escalation",
+    permission: "sales.subscriptions.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/contracts/:id/escalation",
+    permission: "sales.subscriptions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/contracts/:id/renew-with-repricing",
+    permission: "sales.subscriptions.manage",
+  },
 ];
 
 /**
