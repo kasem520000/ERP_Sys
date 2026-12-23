@@ -5,7 +5,9 @@
  * (lint: erp/no-raw-design-values). Tailwind v4 mapping lives in theme.css.
  */
 :root {
-  /* §1 Brand primary — teal */
+  /* §1 Brand primary — teal. GOLDEN RULE: teal = identity + actions
+     ONLY — never success (green), never info (blue). The explicit
+     foreground below is the ONLY sanctioned text color on filled teal. */
   --erp-color-primary-50: #F0FDFA;
   --erp-color-primary-100: #CCFBF1;
   --erp-color-primary-200: #99F6E4;
@@ -17,6 +19,21 @@
   --erp-color-primary-800: #134E4A;
   --erp-color-primary-900: #042F2E;
   --erp-color-primary-950: #032726;
+  --erp-color-primary-foreground: #FFFFFF;
+
+  /* §1b Accent (secondary) — deep sky. Secondary chart series,
+     comparisons and quiet emphasis; NEVER a second action color. */
+  --erp-color-accent-50: #F0F9FF;
+  --erp-color-accent-100: #E0F2FE;
+  --erp-color-accent-200: #BAE6FD;
+  --erp-color-accent-300: #7DD3FC;
+  --erp-color-accent-400: #38BDF8;
+  --erp-color-accent-500: #0EA5E9;
+  --erp-color-accent-600: #0284C7;
+  --erp-color-accent-700: #0369A1;
+  --erp-color-accent-800: #075985;
+  --erp-color-accent-900: #0C4A6E;
+  --erp-color-accent-950: #082F49;
 
   /* §2 Neutrals — gray scale */
   --erp-color-gray-50: #F9FAFB;
@@ -64,7 +81,24 @@
   --erp-color-finance-negative: #B91C1C;
   --erp-color-finance-neutral: inherit;
 
-  /* §5 Surfaces, borders, elevation */
+  /* §4b Chart palette — FIXED series order for EVERY chart in the
+     product (consistency law); data-series colors, not text colors —
+     exempt from the §16 text matrix, but a series is ALWAYS
+     disambiguated by legend + direct tooltip labeling as well. In
+     cashflow charts positive/negative keep the financial semantics. */
+  --erp-chart-1: #0F766E;
+  --erp-chart-2: #0369A1;
+  --erp-chart-3: #F59E0B;
+  --erp-chart-4: #2563EB;
+  --erp-chart-5: #2DD4BF;
+  --erp-chart-6: #9CA3AF;
+  --erp-chart-positive: #16A34A;
+  --erp-chart-negative: #DC2626;
+
+  /* §5 Surfaces, borders, elevation. ELEVATION LAW: e1 = buttons &
+     slightly raised controls · e2 = static cards · e3 = interactive-card
+     hover + dropdowns · e4 = dialogs, popovers, command menu. A card is
+     1px hairline/subtle border + e2 — never a thick double border. */
   --erp-surface-page: #F9FAFB;
   --erp-surface-card: #FFFFFF;
   --erp-surface-sunken: #F3F4F6;
@@ -74,6 +108,7 @@
   --erp-border-subtle: #E5E7EB;
   --erp-border-default: #D1D5DB;
   --erp-border-strong: #9CA3AF;
+  --erp-border-hairline: rgba(3, 7, 18, 0.05);
   --erp-shadow-e1: 0 1px 2px rgba(3, 7, 18, 0.06);
   --erp-shadow-e2: 0 2px 4px rgba(3, 7, 18, 0.07);
   --erp-shadow-e3: 0 4px 12px rgba(3, 7, 18, 0.10);
@@ -91,6 +126,7 @@
   --erp-text-xl: 1.375rem;  /* 22px */
   --erp-text-2xl: 1.75rem;  /* 28px */
   --erp-leading-tight: 1.2;
+  --erp-leading-heading: 1.3;
   --erp-leading-normal: 1.45;
   --erp-leading-relaxed: 1.7;
   --erp-numerals: latin; /* user-level preference may set 'arabic-indic'; reports always Western */
@@ -107,10 +143,13 @@
   --erp-space-12: 48px;
   --erp-space-16: 64px;
 
-  /* §8 Radii */
+  /* §8 Radii — controls 8px · cards 12px · dialogs 16px · badges/pills
+     full (the radius law; sm/md remain for dense table internals) */
   --erp-radius-sm: 4px;
   --erp-radius-md: 6px;
   --erp-radius-lg: 8px;
+  --erp-radius-xl: 12px;
+  --erp-radius-2xl: 16px;
   --erp-radius-full: 9999px;
 
   /* §10 Z-index layers */
@@ -205,6 +244,12 @@
   --erp-color-primary-800: #99F6E4;
   --erp-color-primary-900: #99F6E4;
 
+  /* §1b Accent — the text-serving steps re-bind to the dark-surface
+     skies (same pattern as primary: 700→300, 800/900→200). */
+  --erp-color-accent-700: #7DD3FC;
+  --erp-color-accent-800: #BAE6FD;
+  --erp-color-accent-900: #BAE6FD;
+
   /* §2 Neutrals — inverted for dark surfaces (50↔950, 100↔900, …) */
   --erp-color-gray-50: #030712;
   --erp-color-gray-100: #111827;
@@ -244,6 +289,9 @@
   --erp-border-subtle: #1F2937;
   --erp-border-default: #374151;
   --erp-border-strong: #4B5563;
+  /* hairline: the light 1px card-edge highlight that defines raised
+     surfaces in the dark mode (shadows alone cannot — §17) */
+  --erp-border-hairline: rgba(255, 255, 255, 0.08);
   --erp-shadow-e1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --erp-shadow-e2: 0 2px 4px rgba(0, 0, 0, 0.45);
   --erp-shadow-e3: 0 4px 12px rgba(0, 0, 0, 0.5);

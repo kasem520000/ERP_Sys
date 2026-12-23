@@ -38,6 +38,10 @@ const MATRIX: Array<{ pair: string; fg: string; bg: string; requirement: number;
   { pair: "warning-700 on white", fg: c.warning.solid, bg: WHITE, requirement: 4.5, label: "PENDING_APPROVAL" },
   { pair: "danger-700 on white", fg: c.danger.solid, bg: WHITE, requirement: 4.5, label: "errors / REVERSED" },
   { pair: "info-700 on white", fg: c.info.solid, bg: WHITE, requirement: 4.5, label: "DRAFT / hints" },
+  // UI-REDESIGN §1b — the accent (deep sky) family joins the matrix
+  { pair: "accent-700 on white", fg: c.accent[700], bg: WHITE, requirement: 4.5, label: "quiet emphasis text · secondary series" },
+  { pair: "white on accent-700", fg: WHITE, bg: c.accent[700], requirement: 4.5, label: "accent fills (rare — never a button)" },
+  { pair: "accent-700 on surface-card (dark)", fg: "#7DD3FC", bg: "#111827", requirement: 4.5, label: "quiet emphasis — dark mode (re-bound step)" },
   { pair: "white on primary-600", fg: WHITE, bg: c.primary[600], requirement: 4.5, label: "primary buttons" },
   { pair: "success tint text on tint bg", fg: c.success.tintText, bg: c.success.tintBg, requirement: 4.5, label: "POSTED badge" },
   { pair: "warning tint text on tint bg", fg: c.warning.tintText, bg: c.warning.tintBg, requirement: 4.5, label: "PENDING badge" },

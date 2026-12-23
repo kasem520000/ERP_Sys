@@ -22,6 +22,29 @@
   --color-primary-800: var(--erp-color-primary-800);
   --color-primary-900: var(--erp-color-primary-900);
   --color-primary-950: var(--erp-color-primary-950);
+  --color-primary-foreground: var(--erp-color-primary-foreground);
+
+  --color-accent-50: var(--erp-color-accent-50);
+  --color-accent-100: var(--erp-color-accent-100);
+  --color-accent-200: var(--erp-color-accent-200);
+  --color-accent-300: var(--erp-color-accent-300);
+  --color-accent-400: var(--erp-color-accent-400);
+  --color-accent-500: var(--erp-color-accent-500);
+  --color-accent-600: var(--erp-color-accent-600);
+  --color-accent-700: var(--erp-color-accent-700);
+  --color-accent-800: var(--erp-color-accent-800);
+  --color-accent-900: var(--erp-color-accent-900);
+  --color-accent-950: var(--erp-color-accent-950);
+
+  /* §4b chart palette — fixed series order (data-series colors) */
+  --color-chart-1: var(--erp-chart-1);
+  --color-chart-2: var(--erp-chart-2);
+  --color-chart-3: var(--erp-chart-3);
+  --color-chart-4: var(--erp-chart-4);
+  --color-chart-5: var(--erp-chart-5);
+  --color-chart-6: var(--erp-chart-6);
+  --color-chart-positive: var(--erp-chart-positive);
+  --color-chart-negative: var(--erp-chart-negative);
 
   --color-gray-50: var(--erp-color-gray-50);
   --color-gray-100: var(--erp-color-gray-100);
@@ -69,6 +92,7 @@
   --color-subtle: var(--erp-border-subtle);
   --color-default: var(--erp-border-default);
   --color-strong: var(--erp-border-strong);
+  --color-hairline: var(--erp-border-hairline);
 
   --font-sans: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
   --font-latin: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
@@ -102,6 +126,8 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
   --radius-full: 9999px;
 
   --shadow-e1: 0 1px 2px rgb(3 7 18 / 0.06);

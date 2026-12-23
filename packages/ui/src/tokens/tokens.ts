@@ -18,6 +18,20 @@ export const colors = {
     800: "#134E4A",
     900: "#042F2E",
     950: "#032726",
+    foreground: "#FFFFFF",
+  },
+  accent: {
+    50: "#F0F9FF",
+    100: "#E0F2FE",
+    200: "#BAE6FD",
+    300: "#7DD3FC",
+    400: "#38BDF8",
+    500: "#0EA5E9",
+    600: "#0284C7",
+    700: "#0369A1",
+    800: "#075985",
+    900: "#0C4A6E",
+    950: "#082F49",
   },
   gray: {
     50: "#F9FAFB",
@@ -40,6 +54,19 @@ export const colors = {
   finance: { positive: "#15803D", negative: "#B91C1C", neutral: "inherit" },
 } as const;
 
+/** §4b Chart palette — FIXED series order for every chart (the chart
+ *  consistency law); data-series colors, not text colors. */
+export const chart = {
+  1: "#0F766E",
+  2: "#0369A1",
+  3: "#F59E0B",
+  4: "#2563EB",
+  5: "#2DD4BF",
+  6: "#9CA3AF",
+  positive: "#16A34A",
+  negative: "#DC2626",
+} as const;
+
 export const surfaces = {
   page: "#F9FAFB",
   card: "#FFFFFF",
@@ -49,7 +76,7 @@ export const surfaces = {
   posRaised: "#042F2E",
 } as const;
 
-export const borders = { subtle: "#E5E7EB", default: "#D1D5DB", strong: "#9CA3AF" } as const;
+export const borders = { subtle: "#E5E7EB", default: "#D1D5DB", strong: "#9CA3AF", hairline: "rgba(3, 7, 18, 0.05)" } as const;
 
 export const shadows = {
   e1: "0 1px 2px rgba(3, 7, 18, 0.06)",
@@ -74,7 +101,7 @@ export const text = {
   xl2: "1.75rem", // 28px
 } as const;
 
-export const leading = { tight: 1.2, normal: 1.45, relaxed: 1.7 } as const;
+export const leading = { tight: 1.2, heading: 1.3, normal: 1.45, relaxed: 1.7 } as const;
 
 /** 4px base grid — allowed stops only (§7). */
 export const spacing = {
@@ -90,7 +117,7 @@ export const spacing = {
   16: "64px",
 } as const;
 
-export const radii = { sm: "4px", md: "6px", lg: "8px", full: "9999px" } as const;
+export const radii = { sm: "4px", md: "6px", lg: "8px", xl: "12px", xl2: "16px", full: "9999px" } as const;
 
 /** §9 Density measurements — compact (default) / comfortable. */
 export const density = {

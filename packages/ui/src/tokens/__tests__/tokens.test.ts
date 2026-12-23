@@ -27,6 +27,19 @@ const EXPECTED: Record<string, string> = {
   "--erp-color-primary-800": "#134E4A",
   "--erp-color-primary-900": "#042F2E",
   "--erp-color-primary-950": "#032726",
+  "--erp-color-primary-foreground": "#FFFFFF",
+  // §1b accent (secondary — deep sky)
+  "--erp-color-accent-50": "#F0F9FF",
+  "--erp-color-accent-100": "#E0F2FE",
+  "--erp-color-accent-200": "#BAE6FD",
+  "--erp-color-accent-300": "#7DD3FC",
+  "--erp-color-accent-400": "#38BDF8",
+  "--erp-color-accent-500": "#0EA5E9",
+  "--erp-color-accent-600": "#0284C7",
+  "--erp-color-accent-700": "#0369A1",
+  "--erp-color-accent-800": "#075985",
+  "--erp-color-accent-900": "#0C4A6E",
+  "--erp-color-accent-950": "#082F49",
   // §2 neutrals
   "--erp-color-gray-50": "#F9FAFB",
   "--erp-color-gray-100": "#F3F4F6",
@@ -64,6 +77,15 @@ const EXPECTED: Record<string, string> = {
   "--erp-color-finance-positive": "#15803D",
   "--erp-color-finance-negative": "#B91C1C",
   "--erp-color-finance-neutral": "inherit",
+  // §4b chart palette — fixed series order
+  "--erp-chart-1": "#0F766E",
+  "--erp-chart-2": "#0369A1",
+  "--erp-chart-3": "#F59E0B",
+  "--erp-chart-4": "#2563EB",
+  "--erp-chart-5": "#2DD4BF",
+  "--erp-chart-6": "#9CA3AF",
+  "--erp-chart-positive": "#16A34A",
+  "--erp-chart-negative": "#DC2626",
   // §5 surfaces, borders, elevation
   "--erp-surface-page": "#F9FAFB",
   "--erp-surface-card": "#FFFFFF",
@@ -74,6 +96,7 @@ const EXPECTED: Record<string, string> = {
   "--erp-border-subtle": "#E5E7EB",
   "--erp-border-default": "#D1D5DB",
   "--erp-border-strong": "#9CA3AF",
+  "--erp-border-hairline": "rgba(3, 7, 18, 0.05)",
   "--erp-shadow-e1": "0 1px 2px rgba(3, 7, 18, 0.06)",
   "--erp-shadow-e2": "0 2px 4px rgba(3, 7, 18, 0.07)",
   "--erp-shadow-e3": "0 4px 12px rgba(3, 7, 18, 0.10)",
@@ -90,6 +113,7 @@ const EXPECTED: Record<string, string> = {
   "--erp-text-xl": "1.375rem",
   "--erp-text-2xl": "1.75rem",
   "--erp-leading-tight": "1.2",
+  "--erp-leading-heading": "1.3",
   "--erp-leading-normal": "1.45",
   "--erp-leading-relaxed": "1.7",
   // §7 spacing (4px grid)
@@ -107,6 +131,8 @@ const EXPECTED: Record<string, string> = {
   "--erp-radius-sm": "4px",
   "--erp-radius-md": "6px",
   "--erp-radius-lg": "8px",
+  "--erp-radius-xl": "12px",
+  "--erp-radius-2xl": "16px",
   "--erp-radius-full": "9999px",
   // §10 z-index
   "--erp-z-base": "0",
@@ -191,12 +217,20 @@ describe("token layer byte-matches DESIGN_TOKENS.md", () => {
     const expectEqual = (cssName: string, actual: unknown): void => {
       expect(String(actual), `tokens.ts drift at ${cssName}`).toBe(css.get(cssName));
     };
-    // §1/§2 palettes
-    for (const stop of Object.keys(tokens.colors.primary) as unknown as Array<keyof typeof tokens.colors.primary>) {
+    // §1/§2 palettes (+ §1 foreground + §1b accent)
+    expectEqual("--erp-color-primary-foreground", tokens.colors.primary.foreground);
+    for (const stop of Object.keys(tokens.colors.primary).filter((k) => k !== "foreground") as unknown as Array<keyof typeof tokens.colors.primary>) {
       expectEqual(`--erp-color-primary-${stop}`, tokens.colors.primary[stop]);
+    }
+    for (const stop of Object.keys(tokens.colors.accent) as unknown as Array<keyof typeof tokens.colors.accent>) {
+      expectEqual(`--erp-color-accent-${stop}`, tokens.colors.accent[stop]);
     }
     for (const stop of Object.keys(tokens.colors.gray) as unknown as Array<keyof typeof tokens.colors.gray>) {
       expectEqual(`--erp-color-gray-${stop}`, tokens.colors.gray[stop]);
+    }
+    // §4b chart palette
+    for (const [key, value] of Object.entries(tokens.chart) as Array<[string, string]>) {
+      expectEqual(`--erp-chart-${key}`, value);
     }
     // §3 semantic pairs
     const semantic: Array<[string, Record<string, string>]> = [
@@ -225,6 +259,7 @@ describe("token layer byte-matches DESIGN_TOKENS.md", () => {
     expectEqual("--erp-border-subtle", tokens.borders.subtle);
     expectEqual("--erp-border-default", tokens.borders.default);
     expectEqual("--erp-border-strong", tokens.borders.strong);
+    expectEqual("--erp-border-hairline", tokens.borders.hairline);
     for (const [name, value] of Object.entries(tokens.shadows)) {
       expectEqual(`--erp-shadow-${name}`, value);
     }
@@ -247,6 +282,8 @@ describe("token layer byte-matches DESIGN_TOKENS.md", () => {
     expectEqual("--erp-radius-sm", tokens.radii.sm);
     expectEqual("--erp-radius-md", tokens.radii.md);
     expectEqual("--erp-radius-lg", tokens.radii.lg);
+    expectEqual("--erp-radius-xl", tokens.radii.xl);
+    expectEqual("--erp-radius-2xl", tokens.radii.xl2);
     expectEqual("--erp-radius-full", tokens.radii.full);
     // §10 z-index
     const zNames: Record<string, string> = {
@@ -292,6 +329,9 @@ describe("token layer byte-matches DESIGN_TOKENS.md", () => {
       "--erp-border-subtle": "#1F2937",
       "--erp-border-default": "#374151",
       "--erp-border-strong": "#4B5563",
+      "--erp-border-hairline": "rgba(255, 255, 255, 0.08)",
+      "--erp-color-accent-700": "#7DD3FC",
+      "--erp-color-accent-800": "#BAE6FD",
       "--erp-focus-ring": "#5EEAD4",
       "--erp-color-success-tint-bg": "#052E1A",
       "--erp-color-success-tint-text": "#86EFAC",

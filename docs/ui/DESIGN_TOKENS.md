@@ -30,9 +30,39 @@ confused with brand chrome.
 | `--erp-color-primary-800` | `#134E4A` | Primary text on primary-50 tints |
 | `--erp-color-primary-900` | `#042F2E` | Headline on light, POS dark-panel text |
 | `--erp-color-primary-950` | `#032726` | POS/terminal dark surface |
+| `--erp-color-primary-foreground` | `#FFFFFF` | The ONLY sanctioned text color on filled teal (buttons, active fills) |
+
+**GOLDEN RULE (binding):** teal = identity + actions ONLY. Success is green,
+info is blue, warning is amber — each with its own §3 family. Teal is never
+used to communicate success, error, or information; it brands the product and
+marks the primary action.
 
 Contrast notes (vs `#FFFFFF`): primary-600 ≈ 5.5:1 (passes AA text/UI), primary-700
 ≈ 7.4:1. White text on primary-600 buttons ≈ 5.5:1 — AA compliant at all text sizes.
+
+## 1b. Color — accent, secondary (deep sky)
+
+A cool deep-sky family used for the SECOND chart series, comparisons and quiet
+emphasis (a metric callout that is not an action). It is NOT a second action
+color: buttons and links stay teal, always.
+
+| Token | Value | Primary use |
+|-------|-------|-------------|
+| `--erp-color-accent-50` | `#F0F9FF` | Selected tint for accent contexts |
+| `--erp-color-accent-100` | `#E0F2FE` | Chip/tint background |
+| `--erp-color-accent-200` | `#BAE6FD` | Subtle borders on tinted chips (dark: re-bound) |
+| `--erp-color-accent-300` | `#7DD3FC` | Decorative accents (dark: the text-serving step) |
+| `--erp-color-accent-400` | `#38BDF8` | Icon/link on accent-700+ backgrounds |
+| `--erp-color-accent-500` | `#0EA5E9` | Chart series 2 (light) |
+| `--erp-color-accent-600` | `#0284C7` | Emphasis fills |
+| `--erp-color-accent-700` | `#0369A1` | **Core accent**: chart series 2, quiet emphasis text (5.9:1 on white) |
+| `--erp-color-accent-800` | `#075985` | Accent text on accent-50 tints |
+| `--erp-color-accent-900` | `#0C4A6E` | Headline on light accent panels |
+| `--erp-color-accent-950` | `#082F49` | Deep accent panels |
+
+Dark mode re-binds the text-serving steps exactly like primary: accent-700 →
+`#7DD3FC` (≈ 10.6:1 on `#111827`), accent-800/900 → `#BAE6FD`. Chart series
+colors keep their light-mode steps (they sit on card surfaces in both modes).
 
 ## 2. Color — neutrals (gray scale)
 
@@ -87,6 +117,27 @@ on an expense account is not red; a *negative* receivable balance is. Debit/cred
 columns are distinguished by column headers (مدين / دائن), not color. This prevents the
 classic bilingual-ERP confusion where "red = haram/owed" clashes with accounting sides.
 
+## 4b. Chart palette (binding series order)
+
+Every chart in the product consumes this palette, in this order, so the same
+category keeps the same color across dashboards:
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `--erp-chart-1` | `#0F766E` | Series 1 — primary metric (sales, inflow) |
+| `--erp-chart-2` | `#0369A1` | Series 2 — secondary metric (collections, outflow) |
+| `--erp-chart-3` | `#F59E0B` | Series 3 — tertiary comparison |
+| `--erp-chart-4` | `#2563EB` | Series 4 — quaternary comparison |
+| `--erp-chart-5` | `#2DD4BF` | Series 5 — light teal for light contexts |
+| `--erp-chart-6` | `#9CA3AF` | Series 6 — neutral/“other” bucket |
+| `--erp-chart-positive` | `#16A34A` | Cashflow positive bars (finance semantics) |
+| `--erp-chart-negative` | `#DC2626` | Cashflow negative bars (finance semantics) |
+
+These are **data-series colors, not text colors**: they are exempt from the §16
+text matrix, but a series is always disambiguated by more than hue — legend with
+direct labels, tooltip readout, and position. Charts never render more than six
+series; the seventh+ collapses into the neutral bucket.
+
 ## 5. Surfaces, borders, elevation
 
 | Token | Value | Use |
@@ -98,10 +149,15 @@ classic bilingual-ERP confusion where "red = haram/owed" clashes with accounting
 | `--erp-border-subtle` | `#E5E7EB` | Table grid lines, card dividers |
 | `--erp-border-default` | `#D1D5DB` | Inputs, separators |
 | `--erp-border-strong` | `#9CA3AF` | Emphasis borders, drag handles |
+| `--erp-border-hairline` | `rgba(3,7,18,0.05)` | The 1px card edge (dark mode: `rgba(255,255,255,0.08)` — the light highlight that defines raised surfaces when shadows vanish) |
 | `--erp-surface-pos` | `#032726` | POS terminal chrome (dark, PHASE-016) |
 | `--erp-surface-pos-raised` | `#042F2E` | POS tiles/keys on the dark panel |
 
-Shadows (subtle, layered — the product must feel printed, not floating):
+Shadows (subtle, layered — the product must feel printed, not floating). **Elevation
+law:** e1 = buttons & slightly-raised controls · e2 = static cards · e3 = interactive-card
+hover + dropdowns · e4 = dialogs, popovers, command menu. A card is a 1px
+hairline/subtle border + e2 — never a thick double border; elevation rises via shadow,
+not border weight:
 
 | Token | Value | Applies to |
 |-------|-------|------------|
@@ -136,8 +192,10 @@ Scale (px = rem × 16; base is 14px, tuned for dense data screens):
 | `--erp-text-2xl` | 28 | 1.75 | 700 | 36px | Statement grand totals, onboarding hero |
 
 Weights: `400` body · `500` emphasis/labels · `600` headings/buttons · `700` totals &
-`2xl` only. Line-height tokens: `--erp-leading-tight 1.2`, `--erp-leading-normal 1.45`,
-`--erp-leading-relaxed 1.7` (long-form help text).
+`2xl` only. Line-height tokens: `--erp-leading-tight 1.2`, `--erp-leading-heading 1.3`
+(Arabic headlines — Arabic needs taller leading than Latin because of ascenders,
+descenders and diacritics), `--erp-leading-normal 1.45`, `--erp-leading-relaxed 1.7`
+(long-form help text).
 
 **Numerals (binding):** `font-variant-numeric: tabular-nums` on every element containing
 money, quantities, rates, or document numbers. Arabic-Indic numerals (٠١٢٣…) are a
@@ -167,9 +225,13 @@ financial *reports and exports* always use Western digits at MVP
 | Token | px | Use |
 |-------|----|-----|
 | `--erp-radius-sm` | 4 | Badges, chips, checkboxes |
-| `--erp-radius-md` | 6 | Buttons, inputs, selects |
-| `--erp-radius-lg` | 8 | Cards, dialogs, drawers, table containers |
-| `--erp-radius-full` | 9999px | Avatars, pills, toggle knobs |
+| `--erp-radius-md` | 6 | Buttons, inputs, selects (dense table internals) |
+| `--erp-radius-lg` | 8 | Standard controls |
+| `--erp-radius-xl` | 12 | Cards, table containers |
+| `--erp-radius-2xl` | 16 | Dialogs, drawers, hero mockups |
+| `--erp-radius-full` | 9999px | Avatars, pills, toggle knobs, status dots |
+
+**Radius law:** controls 8px · cards 12px · dialogs 16px · badges/pills full.
 
 Print templates use their own physical sizes ([../reporting/PRINTING_AND_EXPORT.md](../reporting/PRINTING_AND_EXPORT.md)).
 
