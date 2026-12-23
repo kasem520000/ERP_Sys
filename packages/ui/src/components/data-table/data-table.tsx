@@ -20,6 +20,7 @@ import type { JSX, ReactNode } from "react";
 
 import { cn } from "../../utils/cn";
 import { Icon } from "../../utils/icons";
+import { bidiIsolateStyle } from "../../utils/bidi";
 import { Button } from "../button";
 import { EmptyState, ErrorState, LoadingState } from "../states";
 import { PopoverContent, PopoverRoot, PopoverTrigger } from "../../primitives/popover";
@@ -66,6 +67,10 @@ export interface DataTableProps<Row> {
   /** App strings for the filter popover (AR/EN resolved). */
   filterLabels?: { placeholder: string; clear: string };
   rowActionsLabel?: string;
+  /** Which bilingual header label to render — apps feed same-value objects
+   *  (activeLocaleHeader), so the default "en" never mistranslates; stories
+   *  and locale-aware callers pass the active one. */
+  headerLocale?: "ar" | "en";
   className?: string;
 }
 
@@ -88,6 +93,7 @@ export function DataTable<Row>({
   selectionLabel,
   filterLabels,
   rowActionsLabel = "row actions",
+  headerLocale = "en",
   className,
 }: DataTableProps<Row>): JSX.Element {
   const rowHeight = 32; // compact default; Playwright asserts real height from the density var
@@ -242,7 +248,7 @@ export function DataTable<Row>({
                 >
                   {column.sortable === true ? (
                     <button type="button" onClick={(e) => toggleSort(column.id, e.shiftKey)} className="flex items-center gap-0.5 hover:text-gray-800">
-                      {column.header.en}
+                      {column.header[headerLocale]}
                       <Icon
                         name={sortState?.direction === "asc" ? "chevron-up" : sortState?.direction === "desc" ? "chevron-down" : "chevron-end"}
                         size={12}
@@ -250,7 +256,7 @@ export function DataTable<Row>({
                       />
                     </button>
                   ) : (
-                    <span>{column.header.en}</span>
+                    <span>{column.header[headerLocale]}</span>
                   )}
                   {column.filterable === true && onFilterChange !== undefined && (
                     <PopoverRoot>
@@ -353,7 +359,12 @@ export function DataTable<Row>({
                         ) : column.render !== undefined ? (
                           column.render(row)
                         ) : (
-                          column.accessor(row)
+                          // bidi: mixed-script text cells (e.g. "Al-Noor Trading
+                          // Co.") are isolated so trailing punctuation never
+                          // flips to the start in RTL (RTL §5).
+                          <span style={bidiIsolateStyle} className="block truncate">
+                            {column.accessor(row)}
+                          </span>
                         )}
                       </div>
                     );

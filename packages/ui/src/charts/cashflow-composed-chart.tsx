@@ -12,7 +12,6 @@ import {
   CartesianGrid,
   Cell,
   ComposedChart,
-  Legend,
   Line,
   ReferenceArea,
   ResponsiveContainer,
@@ -22,12 +21,14 @@ import {
 } from "recharts";
 
 import { useDirection } from "../utils/direction";
+import { LRI, PDI } from "../utils/bidi";
 import {
   CHART_NEGATIVE,
   CHART_POSITIVE,
   CHART_SERIES,
   ChartEmptyFrame,
   ChartTooltip,
+  LegendLine,
   formatCompact,
   useChartSurface,
 } from "./chart-theme";
@@ -45,6 +46,9 @@ export interface CashflowComposedChartProps {
   emptyMessage?: string;
   height?: number;
 }
+
+/** Tick labels are LTR-isolated so the minus sign never flips in RTL. */
+const ltrTick = (value: number): string => `${LRI}${formatCompact(value)}${PDI}`;
 
 export function CashflowComposedChart({
   points,
@@ -68,18 +72,19 @@ export function CashflowComposedChart({
   const flowMax = Math.max(flowExtent, cumulativeRange / 6);
 
   return (
-    <ResponsiveContainer width="100%" height={height}>
-      <ComposedChart data={data} margin={
+    <div className="flex flex-col gap-2">
+      <span dir="ltr" data-chart-plot="true" className="block h-full w-full"><ResponsiveContainer width="100%" height={height - 24}>
+        <ComposedChart data={data} margin={{
           // rtl-exempt: recharts margin API keys (canvas insets mirrored via the rtl flag)
-          { top: 8, right: rtl ? 0 : 8, left: rtl ? 8 : 0, bottom: 0 }
-        }>
+          top: 8, right: rtl ? 0 : 8, left: rtl ? 8 : 0, bottom: 0,
+        }}>
         <CartesianGrid strokeDasharray="3 3" stroke={surface.grid} vertical={false} />
         <XAxis dataKey="x" reversed={rtl} tick={{ fill: surface.text, fontSize: 12 }} axisLine={false} tickLine={false} />
         <YAxis
           yAxisId="flow"
           // rtl-exempt: recharts orientation API key (axis side mirrored via the rtl flag)
           orientation={rtl ? "right" : "left"}
-          tickFormatter={formatValue}
+          tickFormatter={ltrTick}
           tick={{ fill: surface.text, fontSize: 12 }}
           axisLine={false}
           tickLine={false}
@@ -90,7 +95,7 @@ export function CashflowComposedChart({
           yAxisId="cumulative"
           // rtl-exempt: recharts orientation API key (axis side mirrored via the rtl flag)
           orientation={rtl ? "left" : "right"}
-          tickFormatter={formatValue}
+          tickFormatter={ltrTick}
           tick={{ fill: surface.text, fontSize: 12 }}
           axisLine={false}
           tickLine={false}
@@ -115,11 +120,6 @@ export function CashflowComposedChart({
             );
           }}
         />
-        <Legend
-          verticalAlign="bottom"
-          iconType="line"
-          formatter={(value) => <span className="text-xs text-gray-600">{value}</span>}
-        />
         <Bar
           yAxisId="flow"
           dataKey="flow"
@@ -142,6 +142,19 @@ export function CashflowComposedChart({
           activeDot={{ r: 4, strokeWidth: 0 }}
         />
       </ComposedChart>
-    </ResponsiveContainer>
+      </ResponsiveContainer></span>
+      {/* RTL-safe custom legend (recharts' built-in overlaps long Arabic
+          labels) — line icons, flex-wrap, never stacked on top of each other */}
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="flex items-center gap-2 text-xs text-gray-600">
+          <LegendLine color={CHART_POSITIVE} />
+          {labels.flow}
+        </span>
+        <span className="flex items-center gap-2 text-xs text-gray-600">
+          <LegendLine color={CHART_SERIES[1]} />
+          {labels.cumulative}
+        </span>
+      </div>
+    </div>
   );
 }

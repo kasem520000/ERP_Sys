@@ -254,6 +254,7 @@ export const DataTableDefault: StoryFn = () => (
     <DataTable
       rows={demoRows}
       columns={tableColumns}
+      headerLocale={document.documentElement.lang === "ar" ? "ar" : "en"}
       rowKey={(r) => r.id}
       selected={new Set(["d-0002"])}
       onSelectedChange={() => {}}

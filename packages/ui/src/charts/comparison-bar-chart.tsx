@@ -59,7 +59,7 @@ export function ComparisonBarChart({
   });
 
   return (
-    <ResponsiveContainer width="100%" height={height}>
+    <span dir="ltr" data-chart-plot="true" className="block h-full w-full"><ResponsiveContainer width="100%" height={height}>
       <BarChart
         data={rows}
         layout={horizontal ? "vertical" : "horizontal"}
@@ -125,6 +125,6 @@ export function ComparisonBarChart({
           />
         ))}
       </BarChart>
-    </ResponsiveContainer>
+    </ResponsiveContainer></span>
   );
 }

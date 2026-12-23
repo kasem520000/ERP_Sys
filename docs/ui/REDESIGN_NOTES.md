@@ -78,3 +78,4 @@
 | `check:mobile-tokens` | 159/159 parity + 52/52 derivations |
 | typecheck (mobile, desktop) | PASS |
 | `build:storybook` | PASS — 55 stories (8 new: charts suite + cards) |
+| VLM visual review (P9) | PASS after QA loop — fixed: chart axis tick overlap in RTL (LTR plot wrappers), recharts legend overlap (custom RTL-safe legend), flat-delta chip (clean gray 0%), DataTable mixed-script cell bidi isolation, story header locale |

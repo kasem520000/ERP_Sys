@@ -78,7 +78,7 @@ export function TrendLineChart({
   const data = rtl ? [...rows].reverse() : rows;
 
   return (
-    <ResponsiveContainer width="100%" height={height}>
+    <span dir="ltr" data-chart-plot="true" className="block h-full w-full"><ResponsiveContainer width="100%" height={height}>
       <ComposedChart data={data} margin={
           // rtl-exempt: recharts margin API keys (canvas insets mirrored via the rtl flag)
           { top: 8, right: rtl ? 0 : 8, left: rtl ? 8 : 0, bottom: 0 }
@@ -157,6 +157,6 @@ export function TrendLineChart({
           />
         )}
       </ComposedChart>
-    </ResponsiveContainer>
+    </ResponsiveContainer></span>
   );
 }

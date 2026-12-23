@@ -96,8 +96,8 @@ export function KpiStatCard({
         </p>
         {delta !== undefined && (
           <span className={cn("flex items-center gap-0.5 text-xs font-semibold tabular-nums", deltaTone)}>
-            <Icon name={deltaIcon} size={12} aria-hidden="true" />
-            {direction === "flat" ? "0" : `${Math.abs(delta).toFixed(1)}%`}
+            {direction !== "flat" && <Icon name={deltaIcon} size={12} aria-hidden="true" />}
+            {direction === "flat" ? "0%" : `${Math.abs(delta).toFixed(1)}%`}
           </span>
         )}
       </div>
