@@ -49,7 +49,7 @@ export function MoneySummaryBar({
   return (
     <div
       className={cn(
-        "sticky bottom-0 z-10 flex items-center justify-between gap-4 rounded-lg border bg-surface px-4",
+        "sticky bottom-0 z-10 flex items-center justify-between gap-4 rounded-xl border bg-surface-card px-4 shadow-e2",
         compact ? "py-2" : "py-3",
         balanced ? "border-success/40" : "border-finance-negative/50",
         className,
@@ -75,7 +75,7 @@ export function MoneySummaryBar({
       </div>
       <span
         className={cn(
-          "rounded px-2 py-1 text-xs font-medium",
+          "rounded-full px-2.5 py-1 text-xs font-medium",
           balanced ? "bg-success/10 text-success" : "bg-finance-negative/10 text-finance-negative",
         )}
       >

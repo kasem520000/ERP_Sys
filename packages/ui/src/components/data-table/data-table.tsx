@@ -188,7 +188,7 @@ export function DataTable<Row>({
   }
 
   return (
-    <div className={cn("relative w-full overflow-hidden rounded-lg border border-subtle bg-surface-card", className)}>
+    <div className={cn("relative w-full overflow-hidden rounded-xl border-subtle bg-surface-card shadow-e1", className)}>
       {selectionLabel !== undefined && selected !== undefined && selected.size > 0 && (
         <p aria-live="polite" className="absolute inset-x-0 top-0 z-[var(--erp-z-raised)] bg-primary-50 px-3 py-1 text-xs text-primary-800">
           {selectionLabel(selected.size)}
@@ -213,7 +213,7 @@ export function DataTable<Row>({
         >
           <div
             role="row"
-            className="sticky top-0 z-[var(--erp-z-raised)] grid bg-surface-sunken"
+            className="sticky top-0 z-[var(--erp-z-raised)] grid border-b border-default bg-surface-sunken"
             style={{ gridTemplateColumns: gridTemplate(columns, selected !== undefined, rowActions !== undefined) }}
           >
             {selected !== undefined && onSelectedChange !== undefined && (
@@ -235,7 +235,7 @@ export function DataTable<Row>({
                   role="columnheader"
                   aria-sort={sortState === undefined ? "none" : sortState.direction === "asc" ? "ascending" : "descending"}
                   className={cn(
-                    "flex items-center gap-1 px-3 py-2 text-xs font-medium text-gray-600",
+                    "flex items-center gap-1 px-3 py-2 text-xs font-semibold text-gray-700",
                     column.align === "end" || column.numeric === true ? "justify-end" : column.align === "center" ? "justify-center" : "justify-start",
                     column.stickyStart && "sticky start-0 bg-surface-sunken",
                   )}
@@ -306,9 +306,9 @@ export function DataTable<Row>({
                   aria-rowindex={rowIndex + 1}
                   data-row-index={rowIndex}
                   className={cn(
-                    "absolute inset-x-0 grid border-b border-subtle",
+                    "absolute inset-x-0 grid border-b border-subtle transition-colors duration-150 ease-standard hover:bg-primary-50/60",
                     rowIndex % 2 === 1 && "bg-gray-50",
-                    selected?.has(key) && "bg-primary-50",
+                    selected?.has(key) && "bg-primary-50 hover:bg-primary-50",
                   )}
                   style={{ top: rowIndex * rowHeight, height: rowHeight, gridTemplateColumns: gridTemplate(columns, selected !== undefined, rowActions !== undefined) }}
                 >

@@ -133,16 +133,16 @@ export function ShiftPanel({
 
   return (
     <section
-      className={cn("rounded-lg border bg-surface", className)}
+      className={cn("rounded-xl border-subtle bg-surface-card shadow-e2", className)}
       aria-label={labels.title}
       data-testid="shift-panel"
       data-shift-status={shift.status}
     >
-      <header className="flex items-center justify-between gap-3 border-b px-4 py-3">
-        <h2 className="text-sm font-semibold">{labels.title}</h2>
+      <header className="flex items-center justify-between gap-3 border-b border-subtle px-4 py-3">
+        <h2 className="text-base font-semibold text-gray-900">{labels.title}</h2>
         <span
           className={cn(
-            "rounded px-2 py-1 text-xs font-medium",
+            "rounded-full px-2.5 py-1 text-xs font-medium",
             shift.status === "OPEN"
               ? "bg-primary-600/10 text-primary-700"
               : shift.status === "CLOSED"

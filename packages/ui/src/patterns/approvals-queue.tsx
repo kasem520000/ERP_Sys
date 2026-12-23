@@ -68,25 +68,30 @@ export function ApprovalsQueue({
 }: ApprovalsQueueProps): JSX.Element {
   return (
     <section
-      className={cn("rounded-lg border bg-surface", className)}
+      className={cn("rounded-xl border-subtle bg-surface-card shadow-e2", className)}
       aria-label={labels.title}
     >
-      <header className="border-b px-4 py-3">
-        <h2 className="text-sm font-semibold">{labels.title}</h2>
+      <header className="flex items-center justify-between gap-3 border-b border-subtle px-4 py-3">
+        <h2 className="text-base font-semibold text-gray-900">{labels.title}</h2>
+        {rows.length > 0 && (
+          <span className="rounded-full border border-subtle bg-surface-sunken px-2 py-0.5 font-mono text-xs tabular-nums text-gray-600">
+            {rows.length}
+          </span>
+        )}
       </header>
       {loading ? (
         <div className="space-y-2 p-4" aria-busy="true">
-          <div className="h-12 animate-pulse rounded bg-surface-muted" />
-          <div className="h-12 animate-pulse rounded bg-surface-muted" />
+          <div className="h-12 animate-pulse rounded-md bg-surface-muted" />
+          <div className="h-12 animate-pulse rounded-md bg-surface-muted" />
         </div>
       ) : rows.length === 0 ? (
         <p className="p-8 text-center text-sm text-muted-foreground">{labels.empty}</p>
       ) : (
-        <ul className="divide-y">
+        <ul className="divide-y divide-subtle">
           {rows.map((row) => (
             <li
               key={row.id}
-              className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors duration-150 ease-standard hover:bg-surface-sunken/60"
             >
               <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex items-center gap-2">
@@ -124,7 +129,7 @@ export function ApprovalsQueue({
                   {labels.approve}
                 </Button>
                 <Button
-                  variant="ghost"
+                  variant="secondary"
                   size="sm"
                   onClick={() => onReject?.(row.id)}
                   disabled={disabled}

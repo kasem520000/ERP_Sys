@@ -178,21 +178,21 @@ export function JournalEntryGrid({
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <div className="overflow-x-auto rounded-lg border">
+      <div className="overflow-x-auto rounded-xl border-subtle shadow-e1">
         <table
           role="grid"
           aria-label={labels.lineTotal}
           className="w-full min-w-(--erp-width-journal-grid) border-collapse text-sm"
         >
           <thead>
-            <tr className="border-b bg-surface-muted">
-              <th scope="col" className="px-3 py-2 text-start font-medium">{labels.account}</th>
-              <th scope="col" className="px-3 py-2 text-start font-medium">{labels.description}</th>
-              <th scope="col" className="px-3 py-2 text-start font-medium">{labels.costCenter}</th>
-              <th scope="col" className="px-3 py-2 text-start font-medium">{labels.partner}</th>
-              <th scope="col" className="px-3 py-2 text-end font-medium">{labels.debit}</th>
-              <th scope="col" className="px-3 py-2 text-end font-medium">{labels.credit}</th>
-              <th scope="col" className="px-3 py-2 text-start font-medium">{labels.taxCode}</th>
+            <tr className="sticky top-0 z-[var(--erp-z-raised)] border-b border-default bg-surface-muted">
+              <th scope="col" className="px-3 py-2 text-start text-xs font-semibold text-gray-700">{labels.account}</th>
+              <th scope="col" className="px-3 py-2 text-start text-xs font-semibold text-gray-700">{labels.description}</th>
+              <th scope="col" className="px-3 py-2 text-start text-xs font-semibold text-gray-700">{labels.costCenter}</th>
+              <th scope="col" className="px-3 py-2 text-start text-xs font-semibold text-gray-700">{labels.partner}</th>
+              <th scope="col" className="px-3 py-2 text-end text-xs font-semibold text-gray-700">{labels.debit}</th>
+              <th scope="col" className="px-3 py-2 text-end text-xs font-semibold text-gray-700">{labels.credit}</th>
+              <th scope="col" className="px-3 py-2 text-start text-xs font-semibold text-gray-700">{labels.taxCode}</th>
               <th scope="col" className="px-3 py-2" aria-label={labels.removeLine} />
             </tr>
           </thead>
@@ -308,8 +308,8 @@ export function JournalEntryGrid({
         </table>
       </div>
       <div className="flex items-center justify-between">
-        <Button variant="secondary" size="sm" onClick={addLine} disabled={disabled}>
-          + {labels.addLine}
+        <Button variant="secondary" size="sm" iconStart="plus" onClick={addLine} disabled={disabled}>
+          {labels.addLine}
         </Button>
         <span className="text-xs text-muted-foreground" aria-hidden>
           Ctrl+D {labels.duplicateLine} · Alt+Enter {labels.addLine}

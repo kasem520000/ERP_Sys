@@ -206,7 +206,7 @@ export function PeriodGrid({
     <div
       ref={containerRef}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={cn("overflow-x-auto rounded-lg border", className)}
+      className={cn("overflow-x-auto rounded-xl border-subtle shadow-e1", className)}
     >
       <table
         role="grid"

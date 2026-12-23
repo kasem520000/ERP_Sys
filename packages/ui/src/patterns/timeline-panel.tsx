@@ -64,10 +64,10 @@ export function TimelinePanel({ locale, title, items, emptyText, className }: Ti
       lang={locale}
       aria-label={title}
       data-testid="timeline-panel"
-      className={cn("rounded-lg border bg-surface", className)}
+      className={cn("rounded-xl border-subtle bg-surface-card shadow-e2", className)}
     >
       {title !== undefined && (
-        <h3 className="border-b px-4 py-3 text-sm font-semibold">{title}</h3>
+        <h3 className="border-b border-subtle px-4 py-3 text-base font-semibold text-gray-900">{title}</h3>
       )}
       {items.length === 0 ? (
         <p className="px-4 py-4 text-sm text-muted-foreground" data-testid="timeline-panel-empty">

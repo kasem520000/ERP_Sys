@@ -43,11 +43,18 @@ export function NavigationSidebar({
   className,
 }: NavigationSidebarProps): JSX.Element {
   return (
-    <nav aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className={cn("flex h-full flex-col gap-4 overflow-y-auto py-4", collapsed ? "w-14 px-1" : "w-60 px-3", className)}>
+    <nav
+      aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}
+      className={cn(
+        "flex h-full flex-col gap-4 overflow-y-auto py-4",
+        collapsed ? "w-18 px-1" : "w-64 px-3",
+        className,
+      )}
+    >
       {navigation.groups.map((group) => (
         <div key={group.id} className="flex flex-col gap-0.5">
           {!collapsed && (
-            <p className="px-2 pb-1 text-xs font-medium text-gray-500">{group.label[locale]}</p>
+            <p className="px-2 pb-1 text-xs font-semibold text-gray-500">{group.label[locale]}</p>
           )}
           {collapsed && <span className="sr-only">{group.label[locale]}</span>}
           {group.items.map((item) => {
@@ -59,13 +66,15 @@ export function NavigationSidebar({
                 aria-current={active ? "page" : undefined}
                 title={collapsed ? item.label[locale] : undefined}
                 className={cn(
-                  "flex items-center gap-2 rounded-md px-2 text-sm text-gray-700 outline-none",
-                  "hover:bg-primary-50 hover:text-primary-800",
-                  active && "bg-primary-50 font-medium text-primary-800",
-                  collapsed ? "justify-center py-2" : "py-1.5",
+                  "flex items-center gap-2.5 rounded-md border-s-2 px-2 text-sm outline-none",
+                  "transition-colors duration-150 ease-standard",
+                  "border-transparent text-gray-700 hover:bg-surface-sunken hover:text-gray-900",
+                  "ps-2",
+                  active && "border-primary-600 bg-primary-50 font-semibold text-primary-800 hover:bg-primary-50 hover:text-primary-800",
+                  collapsed ? "justify-center border-s-0 py-2" : "py-1.5",
                 )}
               >
-                <Icon name={item.icon as IconName} size={collapsed ? 20 : 16} />
+                <Icon name={item.icon as IconName} size={20} className={active ? "text-primary-700" : "text-gray-500"} />
                 {!collapsed && <span className="truncate">{item.label[locale]}</span>}
                 {collapsed && <span className="sr-only">{item.label[locale]}</span>}
               </a>
@@ -353,7 +362,7 @@ export function AppShell({
       <DensityProvider density={density}>
         <ToastProvider>
           <div className="flex min-h-screen flex-col bg-surface-page">
-            <header className="sticky top-0 z-[var(--erp-z-raised)] flex items-center gap-3 border-b border-subtle bg-surface-card px-4 py-2">
+            <header className="sticky top-0 z-[var(--erp-z-raised)] flex h-14 items-center gap-3 border-b border-subtle bg-surface-card px-4 shadow-e1">
               {/* skip-to-content: FIRST tab stop, inside the header landmark
                   (axe region rule) — visible on focus only */}
               <a
@@ -362,10 +371,17 @@ export function AppShell({
               >
                 {strings.skipToContent}
               </a>
-              <span className="flex items-center gap-2 text-md font-semibold text-primary-900" data-visual-ready-brand>
+              <span className="flex items-center gap-2.5 text-md font-semibold text-primary-900" data-visual-ready-brand>
                 {brand.logoUrl !== undefined ? (
                   <img src={brand.logoUrl} alt="" className="h-6 w-6" />
-                ) : null}
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 items-center justify-center rounded-lg bg-primary-600 text-white shadow-e1"
+                  >
+                    <Icon name="ledger" size={16} />
+                  </span>
+                )}
                 <span>{brand.name}</span>
               </span>
               {/* accessible name = visible text (label-content-name rule);
@@ -385,7 +401,7 @@ export function AppShell({
               <aside className="hidden lg:block" data-visual-ready="true">
                 {hasNav && <NavigationSidebar navigation={navigation} activePath={activePath} hrefFor={hrefFor} locale={locale} />}
               </aside>
-              <main id="main-content" className="min-w-0 flex-1 px-4 py-6 lg:px-6">
+              <main id="main-content" className="mx-auto min-w-0 w-full max-w-[90rem] flex-1 px-4 py-6 lg:px-8">
                 {children}
               </main>
             </div>
