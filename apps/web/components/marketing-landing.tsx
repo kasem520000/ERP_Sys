@@ -102,7 +102,7 @@ function HeroMockup(): JSX.Element {
               ].map((kpi) => (
                 <div key={kpi.label} className="flex flex-col gap-1.5 rounded-lg border border-subtle bg-surface-card p-2 shadow-e1">
                   <span className={`h-1.5 w-6 rounded-full bg-current opacity-30 ${kpi.cls}`} />
-                  <span className={`font-mono text-sm tabular-nums ${kpi.cls}`}>128.4K</span>
+                  <span dir="ltr" className={`font-mono text-sm tabular-nums ${kpi.cls}`}>128.4K</span>
                 </div>
               ))}
             </div>
@@ -124,7 +124,7 @@ function HeroMockup(): JSX.Element {
                 <div key={row} className="flex items-center gap-2">
                   <span className="size-4 rounded-full bg-primary-100" />
                   <span className="h-1.5 flex-1 rounded-full bg-gray-200" />
-                  <span className="font-mono text-xs tabular-nums text-gray-500">1,2{(row + 4) * 3}</span>
+                  <span dir="ltr" className="font-mono text-xs tabular-nums text-gray-500">1,2{(row + 4) * 3}</span>
                 </div>
               ))}
             </div>
@@ -136,7 +136,7 @@ function HeroMockup(): JSX.Element {
         <span className="flex size-6 items-center justify-center rounded-full bg-success-bg text-success-700">
           <Icon name="book-check" size={14} />
         </span>
-        <span className="text-xs font-medium text-gray-800">JE-2026-0042 · 4.8s</span>
+        <span dir="ltr" className="text-xs font-medium text-gray-800">JE-2026-0042 · 4.8s</span>
       </div>
       {/* floating: net-sales KPI chip */}
       <div className="absolute -bottom-5 start-2 flex items-center gap-3 rounded-xl border border-subtle bg-surface-card px-3 py-2 shadow-e3 sm:start-6">
@@ -145,7 +145,7 @@ function HeroMockup(): JSX.Element {
         </span>
         <span className="flex flex-col">
           <span className="font-mono text-sm font-semibold tabular-nums text-gray-900">1,284,500</span>
-          <span className="text-xs text-success-700">+14.5%</span>
+          <span dir="ltr" className="text-xs text-success-700">+14.5%</span>
         </span>
       </div>
     </div>

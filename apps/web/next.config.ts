@@ -32,6 +32,9 @@ const nextConfig: NextConfig = isDesktopExport
     }
   : {
       transpilePackages: ["@erp/domain-core", "@erp/contracts", "@erp/ui", "@erp/sync-core"],
+      // UI-REDESIGN: clean dev canvas (no floating devtools badge) for visual
+      // evaluation captures — a no-op in production builds.
+      devIndicators: false,
       // Arabic-first entry: bare "/" redirects to the default locale segment
       // (the [locale] layout owns <html lang dir> — PHASE-003 §2.14).
       async redirects() {

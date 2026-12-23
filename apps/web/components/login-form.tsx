@@ -150,13 +150,7 @@ export function LoginForm({
           prefix={<Icon name="shield" size={16} />}
         />
       )}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <a
-          href={`/${locale}/forgot-password`}
-          className="text-sm text-primary-700 underline-offset-2 outline-none hover:underline"
-        >
-          {d.loginForgotLink}
-        </a>
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <Button
           type="button"
           variant="link"
