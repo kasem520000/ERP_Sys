@@ -200,3 +200,66 @@ flowchart LR
 
 The token file is the cross-platform contract: if Android and web disagree visually, the
 token file wins and both are corrected from it.
+
+## 11. Visual Language 2.0 (UI-REDESIGN, 2026-12)
+
+The visual upgrade layer applied across the `ui-redesign` branch — binding
+rules for every new surface; earlier sections still govern where silent.
+
+### 11.1 Elevation (the anti-flatness law)
+
+Shadows are the primary depth signal — never thick double borders.
+
+| Layer | Shadow | Notes |
+|-------|--------|-------|
+| Buttons / slightly-raised controls | `e1` | grows to `e2` on hover (primary) |
+| Static cards, table containers | `e2` | + 1px `hairline` edge + `radius-xl` (12px) |
+| Interactive-card hover, dropdowns, sticky bars | `e3` | only where a real affordance exists |
+| Dialogs, popovers, command menu, hero mock | `e4` | + `radius-2xl` (16px) |
+
+Dark mode: shadows deepen (already tokenized) AND the `hairline` border
+flips to a light 1px edge (`rgba(255,255,255,0.08)`) — the card-edge
+highlight that keeps raised surfaces legible when shadows alone cannot.
+
+### 11.2 Color discipline (the golden rule)
+
+**Teal = identity + actions ONLY.** Success is green, info is blue, warning
+is amber — independent §3 families, never teal. The accent (deep sky, §1b)
+is a quiet-emphasis/chart color, never a second action color. The chart
+palette (§4b) has a FIXED series order shared by every dashboard.
+
+### 11.3 The badge law
+
+A status badge is ALWAYS: tint background + dark tint text + tint border +
+a 6px dot or 12px SVG icon, pill radius. **Emoji are forbidden in any
+interface.** Color never travels alone (dot/label carry the meaning).
+
+### 11.4 Financial display conventions
+
+Amounts: mono + `tabular-nums` + `text-end`; **zero renders an em-dash
+(gray)**; **negatives render accounting parentheses (red)** —
+`renderAmountSemantic` (utils/money). Inside cashflow charts the §4 sign
+law holds: bars +green/−red with a faint deficit wash under zero.
+
+### 11.5 Typography & rhythm
+
+Arabic leading: headings 1.3 (`--erp-leading-heading`), body 1.45–1.7 —
+Arabic needs taller leading than Latin (ascenders/diacritics). Page titles
+2xl/600 via the `PageHeader` pattern; card titles base/600 via `CardHeader`.
+
+### 11.6 Motion (P8 amendment)
+
+Overlay travel may use 200ms (dropdowns/tooltips) and 250ms
+(drawers/dialogs) — the documented decision record in
+[MOTION_GUIDELINES.md](MOTION_GUIDELINES.md) §1. KPI hero numbers may
+count-up once (400ms rAF) with a value-change flash; ledger, tables,
+reports and posting confirmations stay instant. Reduced-motion collapses
+everything to 0ms (token-layer rule).
+
+### 11.7 Public surfaces
+
+Landing: hero 7/5 with a pure CSS/SVG product mock (no bitmaps), diagonal
+teal wash + fading grid, check-bulleted trust markers, e3 highlight plan
+card. Auth: split-screen — form card (e4 + logomark) beside the teal-950
+identity panel (geometric weave + quote + trust points), panel hidden on
+mobile. Copy is honest: live registry data only, no invented numbers.

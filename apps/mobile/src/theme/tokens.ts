@@ -48,6 +48,20 @@ export const colors = {
     800: "#134E4A",
     900: "#042F2E",
     950: "#032726",
+    foreground: "#FFFFFF",
+  },
+  accent: {
+    50: "#F0F9FF",
+    100: "#E0F2FE",
+    200: "#BAE6FD",
+    300: "#7DD3FC",
+    400: "#38BDF8",
+    500: "#0EA5E9",
+    600: "#0284C7",
+    700: "#0369A1",
+    800: "#075985",
+    900: "#0C4A6E",
+    950: "#082F49",
   },
   gray: {
     50: "#F9FAFB",
@@ -81,7 +95,19 @@ export const surfaces = {
 } as const;
 
 /** §5 — border colors. */
-export const borders = { subtle: "#E5E7EB", default: "#D1D5DB", strong: "#9CA3AF" } as const;
+export const borders = { subtle: "#E5E7EB", default: "#D1D5DB", strong: "#9CA3AF", hairline: "rgba(3, 7, 18, 0.05)" } as const;
+
+/** §4b — chart palette (fixed series order; data-series colors, not text). */
+export const chart = {
+  1: "#0F766E",
+  2: "#0369A1",
+  3: "#F59E0B",
+  4: "#2563EB",
+  5: "#2DD4BF",
+  6: "#9CA3AF",
+  positive: "#16A34A",
+  negative: "#DC2626",
+} as const;
 
 /** §5 — shadow strings (canonical CSS form; see `elevation` for the RN shape). */
 export const shadows = {
@@ -110,7 +136,7 @@ export const text = {
 } as const;
 
 /** §6 — line-height multipliers. */
-export const leading = { tight: 1.2, normal: 1.45, relaxed: 1.7 } as const;
+export const leading = { tight: 1.2, heading: 1.3, normal: 1.45, relaxed: 1.7 } as const;
 
 /** §7 — spacing, the 4px base grid (allowed stops only). */
 export const spacing = {
@@ -127,7 +153,7 @@ export const spacing = {
 } as const;
 
 /** §8 — radii (canonical px form; see `radius` for the RN numbers). */
-export const radii = { sm: "4px", md: "6px", lg: "8px", full: "9999px" } as const;
+export const radii = { sm: "4px", md: "6px", lg: "8px", xl: "12px", xl2: "16px", full: "9999px" } as const;
 
 /** §9 — density measurements — compact (default) / comfortable. */
 export const density = {
@@ -180,13 +206,15 @@ export type FocusRingVariant = keyof typeof focusRing;
 export const breakpoints = { sm: 640, md: 768, lg: 1024, xl: 1280, xl2: 1536 } as const;
 
 /** §12 — layout widths (JournalEntryGrid horizontal-scroll floor). */
-export const layoutWidths = { journalGrid: 960 } as const;
+export const layoutWidths = { journalGrid: 960, sidebar: 264, sidebarCollapsed: 72, header: 56 } as const;
 
-/** §13 — motion durations & easings (150ms absolute maximum). */
+/** §13 — motion durations & easings (250ms absolute maximum — the P8 amendment). */
 export const motion = {
   durationInstant: "0ms",
   durationFast: "120ms",
   durationBase: "150ms",
+  durationStandard: "200ms",
+  durationMedium: "250ms",
   easeStandard: "cubic-bezier(0.2, 0, 0, 1)",
   easeEnter: "cubic-bezier(0, 0, 0.2, 1)",
   easeExit: "cubic-bezier(0.4, 0, 1, 1)",
@@ -212,7 +240,7 @@ export const space = {
 } as const;
 
 /** §8 — radii as RN numbers (dp). */
-export const radius = { sm: 4, md: 6, lg: 8, full: 9999 } as const;
+export const radius = { sm: 4, md: 6, lg: 8, xl: 12, xl2: 16, full: 9999 } as const;
 
 /** §6 — the four documented weights (400 body · 500 emphasis/labels ·
  *  600 headings/buttons · 700 totals & 2xl only). */
