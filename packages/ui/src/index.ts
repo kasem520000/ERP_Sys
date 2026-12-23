@@ -59,6 +59,13 @@ export { Button, IconButton, type ButtonProps, type ButtonVariant } from "./comp
 export { Card, CardHeader, CardContent, CardFooter, type CardProps, type CardHeaderProps } from "./components/card";
 export { KpiStatCard, type KpiStatCardProps } from "./components/kpi-stat-card";
 export { PageHeader, type PageHeaderProps, type PageHeaderTab } from "./components/page-header";
+export {
+  TrendLineChart, ComparisonBarChart, CategoryDonutChart, Sparkline, CashflowComposedChart,
+  MiniProgress, ChartFrame, formatCompact,
+  type TrendLineChartProps, type TrendSeries, type ComparisonBarChartProps, type ComparisonSeries,
+  type CategoryDonutChartProps, type DonutSlice, type SparklineProps,
+  type CashflowComposedChartProps, type CashflowPoint, type MiniProgressProps,
+} from "./charts";
 export { Input, Textarea, NumberInput, SearchInput, useDebouncedCallback, useDebouncedValue, type InputProps } from "./components/input";
 export { MoneyInput, type MoneyInputProps } from "./components/money-input";
 export {
