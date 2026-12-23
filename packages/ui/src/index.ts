@@ -185,3 +185,22 @@ export {
   type PeriodGridProps,
 } from "./patterns/period-grid";
 export { useStockAvailability, type StockAvailabilityState } from "./hooks/use-stock-availability";
+// UI-REDESIGN Phase 5 — the token-driven chart layer (Recharts). Colors come
+// from the FIXED chart palette (light/dark aware); RTL reverses time axes.
+export {
+  TrendLineChart,
+  ComparisonBarChart,
+  CategoryDonutChart,
+  Sparkline,
+  CashflowComposedChart,
+  MiniProgress,
+  useChartPalette,
+  formatCompactAxis,
+  type TrendLineChartProps,
+  type ComparisonBarChartProps,
+  type CategoryDonutChartProps,
+  type SparklineProps,
+  type CashflowComposedChartProps,
+  type MiniProgressProps,
+  type ChartPalette,
+} from "./charts/charts";
