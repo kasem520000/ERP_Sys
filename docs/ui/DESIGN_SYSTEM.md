@@ -200,3 +200,30 @@ flowchart LR
 
 The token file is the cross-platform contract: if Android and web disagree visually, the
 token file wins and both are corrected from it.
+
+## 11. Visual Language 2.0 (UI-REDESIGN — 2026-12-23)
+
+The elevation and analytics layer added by the professional redesign. Binding rules:
+
+1. **Elevation is the primary depth cue** — a border alone never carries depth:
+   - e1: buttons + raised controls (filled variants only)
+   - e2: static cards/panels (the card contract: 1px subtle border + e2 + radius xl)
+   - e3: interactive hover (the ONLY sanctioned hover-lift) + dropdowns + sticky bars
+   - e4: dialogs, popovers, custom chart tooltips, the landing hero mockup
+2. **Brand discipline** — teal = identity + actions ONLY (never success/info);
+   secondary accent (deep sky) = analytics secondary + distinctions; semantic
+   states keep their independent solids. Primary button hover goes DARKER in
+   both modes (--erp-color-primary-hover — never lighter).
+3. **Chart layer** — fixed series ordering (§4b palette) consumed by every chart;
+   flow charts swap in positive/negative (never teal); 2px monotone lines, dots
+   on hover only, horizontal dashed grid only; RTL reverses time axes; colors
+   resolve live from CSS custom properties (light/dark aware).
+4. **Badges & status** — tint pills with a 6px dot or a 12px glyph; emoji are
+   banned everywhere in UI surfaces.
+5. **Money rendering** — IBM Plex Mono + tabular-nums everywhere (values, axes,
+   tooltips, KPI tiles); deltas follow the financial sign law (+green/−red/0 gray)
+   with a directional glyph (never color alone).
+6. **Motion** — ≤150ms, ease-standard; pressed scale 0.98; hover lifts shadow only
+   (never bounce); prefers-reduced-motion collapses everything (tokens §13).
+
+See docs/ui/REDESIGN_NOTES.md for the before/after ledger.
