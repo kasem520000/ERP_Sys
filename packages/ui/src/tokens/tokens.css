@@ -177,9 +177,14 @@
   --erp-breakpoint-xl: 1280px;
   --erp-breakpoint-2xl: 1536px;
 
-  /* §6.3 Layout width — the JournalEntryGrid pattern's horizontal scroll
+  /* §6.3 Layout widths — the JournalEntryGrid pattern's horizontal scroll
      floor (8 columns + row affordances; COMPONENT_CATALOG §6.3). */
   --erp-width-journal-grid: 960px;
+  /* §6.4 Shell geometry (UI-REDESIGN P3): sidebar 264px ↔ collapsed rail
+     72px · header 56px — the AppShell chrome contract. */
+  --erp-width-sidebar: 264px;
+  --erp-width-sidebar-collapsed: 72px;
+  --erp-height-header: 56px;
 
   /* §13 Motion — durations & easings (MOTION_GUIDELINES) */
   --erp-duration-instant: 0ms;

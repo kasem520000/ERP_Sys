@@ -44,7 +44,7 @@ export function DialogContent({
         aria-label={ariaLabel}
         dir={useDirection()}
         className={cn(
-          "fixed inset-0 m-auto flex max-h-[85vh] w-fit flex-col gap-4 rounded-lg border border-subtle bg-surface-card p-6 shadow-e4 outline-none",
+          "fixed inset-0 m-auto flex max-h-[85vh] w-fit flex-col gap-4 rounded-2xl border border-hairline bg-surface-card p-6 shadow-e4 outline-none",
           widths[size],
           portalZ.dialog,
           className,

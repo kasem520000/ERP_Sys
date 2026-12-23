@@ -164,8 +164,9 @@ export const focusRing = {
 
 export const breakpoints = { sm: 640, md: 768, lg: 1024, xl: 1280, xl2: 1536 } as const;
 
-/** §12 layout widths (JournalEntryGrid horizontal-scroll floor, §6.3). */
-export const layoutWidths = { journalGrid: 960 } as const;
+/** §12 layout widths (JournalEntryGrid horizontal-scroll floor, §6.3;
+ *  shell geometry §6.4 — sidebar / rail / header). */
+export const layoutWidths = { journalGrid: 960, sidebar: 264, sidebarCollapsed: 72, header: 56 } as const;
 
 /** §13 Motion — durations & easings (150ms absolute maximum). */
 export const motion = {

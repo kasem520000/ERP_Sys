@@ -57,6 +57,7 @@ export {
 export { Button, IconButton, type ButtonProps, type ButtonVariant } from "./components/button";
 export { Card, CardHeader, CardContent, CardFooter, type CardProps, type CardHeaderProps } from "./components/card";
 export { KpiStatCard, type KpiStatCardProps } from "./components/kpi-stat-card";
+export { PageHeader, type PageHeaderProps, type PageHeaderTab } from "./components/page-header";
 export { Input, Textarea, NumberInput, SearchInput, useDebouncedCallback, useDebouncedValue, type InputProps } from "./components/input";
 export { MoneyInput, type MoneyInputProps } from "./components/money-input";
 export {

@@ -157,6 +157,9 @@ const EXPECTED: Record<string, string> = {
   "--erp-breakpoint-xl": "1280px",
   "--erp-breakpoint-2xl": "1536px",
   "--erp-width-journal-grid": "960px",
+  "--erp-width-sidebar": "264px",
+  "--erp-width-sidebar-collapsed": "72px",
+  "--erp-height-header": "56px",
   // §13 motion
   "--erp-duration-instant": "0ms",
   "--erp-duration-fast": "120ms",

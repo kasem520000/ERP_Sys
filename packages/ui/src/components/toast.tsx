@@ -101,7 +101,7 @@ function Toaster({ items, onDismiss }: { items: ToastItem[]; onDismiss: (id: str
         <div
           key={t.id}
           role={t.tone === "danger" ? "alert" : "status"}
-          className="flex items-start gap-2 rounded-lg border border-subtle bg-surface-card p-3 shadow-e4 transition-[opacity,translate] duration-150 ease-enter data-visual-mask"
+          className="flex items-start gap-2 rounded-xl border border-hairline bg-surface-card p-3 shadow-e4 transition-[opacity,translate] duration-150 ease-enter data-visual-mask"
         >
           <span className="mt-0.5">{TONE_ICON[t.tone]}</span>
           <div className="flex flex-1 flex-col gap-0.5">

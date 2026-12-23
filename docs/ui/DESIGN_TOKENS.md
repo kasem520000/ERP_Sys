@@ -296,6 +296,9 @@ Never remove the outline; never substitute a color-only or glow-only affordance.
 | `xl` | 1280px | Standard accountant desk; dense grids get horizontal room |
 | `2xl` | 1536px | Large desks; optional three-pane document workspaces |
 | `--erp-width-journal-grid` | 960px | `JournalEntryGrid` horizontal-scroll floor (8 columns + row affordances; §6.3) |
+| `--erp-width-sidebar` | 264px | AppShell sidebar width (desktop, expanded) |
+| `--erp-width-sidebar-collapsed` | 72px | AppShell collapsed icon rail (tooltips carry the names) |
+| `--erp-height-header` | 56px | AppShell top bar height (sticky; shadow e1 appears on scroll only) |
 
 Below `lg`, back-office archetypes degrade to read-mostly (see
 [PAGE_ARCHETYPES.md](PAGE_ARCHETYPES.md)); entry-heavy work assumes `lg+`.

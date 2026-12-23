@@ -33,7 +33,11 @@ export interface NavigationSidebarProps {
   className?: string;
 }
 
-/** Sidebar — renders only permitted groups, binding order, aria-current=page. */
+/** Sidebar — renders only permitted groups, binding order, aria-current=page.
+ *  UI-REDESIGN P3: 264px ↔ 72px rail (tokens §6.4), active item = teal-50
+ *  fill + 2px start bar (transparent when inactive — no layout shift) +
+ *  600 weight, group labels are size+color only (NO uppercase — Arabic
+ *  has no case), icons 20px. */
 export function NavigationSidebar({
   navigation,
   activePath,
@@ -43,11 +47,18 @@ export function NavigationSidebar({
   className,
 }: NavigationSidebarProps): JSX.Element {
   return (
-    <nav aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className={cn("flex h-full flex-col gap-4 overflow-y-auto py-4", collapsed ? "w-14 px-1" : "w-60 px-3", className)}>
+    <nav
+      aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}
+      className={cn(
+        "flex h-full flex-col gap-4 overflow-y-auto py-4",
+        collapsed ? "w-[var(--erp-width-sidebar-collapsed)] px-2" : "w-[var(--erp-width-sidebar)] px-3",
+        className,
+      )}
+    >
       {navigation.groups.map((group) => (
         <div key={group.id} className="flex flex-col gap-0.5">
           {!collapsed && (
-            <p className="px-2 pb-1 text-xs font-medium text-gray-500">{group.label[locale]}</p>
+            <p className="px-3 pb-1 text-xs font-medium text-gray-500">{group.label[locale]}</p>
           )}
           {collapsed && <span className="sr-only">{group.label[locale]}</span>}
           {group.items.map((item) => {
@@ -59,13 +70,18 @@ export function NavigationSidebar({
                 aria-current={active ? "page" : undefined}
                 title={collapsed ? item.label[locale] : undefined}
                 className={cn(
-                  "flex items-center gap-2 rounded-md px-2 text-sm text-gray-700 outline-none",
-                  "hover:bg-primary-50 hover:text-primary-800",
-                  active && "bg-primary-50 font-medium text-primary-800",
-                  collapsed ? "justify-center py-2" : "py-1.5",
+                  "flex items-center gap-2.5 rounded-lg border-s-2 px-3 text-sm text-gray-700 outline-none",
+                  "transition-colors duration-[var(--erp-duration-base)] ease-standard",
+                  "border-transparent hover:bg-surface-sunken hover:text-gray-900",
+                  active && "border-primary-600 bg-primary-50 font-semibold text-primary-800",
+                  collapsed ? "justify-center py-2.5" : "py-2",
                 )}
               >
-                <Icon name={item.icon as IconName} size={collapsed ? 20 : 16} />
+                <Icon
+                  name={item.icon as IconName}
+                  size={20}
+                  className={active ? "text-primary-700" : undefined}
+                />
                 {!collapsed && <span className="truncate">{item.label[locale]}</span>}
                 {collapsed && <span className="sr-only">{item.label[locale]}</span>}
               </a>
@@ -173,7 +189,7 @@ export function CommandMenu({ open, onOpenChange, navigation, locale, hrefFor, p
 
   const dir = useDirection();
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} showClose={false} ariaLabel={placeholder ?? (locale === "ar" ? "قائمة الأوامر" : "Command menu")}>
+    <Dialog size="lg" open={open} onOpenChange={onOpenChange} showClose={false} ariaLabel={placeholder ?? (locale === "ar" ? "قائمة الأوامر" : "Command menu")}>
       <div dir={dir} className="flex flex-col gap-2">
         <input
           ref={inputRef}
@@ -306,6 +322,36 @@ export function AppShell({
   const [cheatsheetOpen, setCheatsheetOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
+  // UI-REDESIGN P3 — sidebar collapse (desktop), persisted per device;
+  // scrolled header gains e1 (flat at rest — the elevation law).
+  const [collapsed, setCollapsed] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("erp.sidebar.collapsed");
+      if (saved === "1") setCollapsed(true);
+    } catch {
+      /* private mode — collapse stays in-memory */
+    }
+  }, []);
+  const toggleCollapsed = useCallback((): void => {
+    setCollapsed((c) => {
+      const next = !c;
+      try {
+        window.localStorage.setItem("erp.sidebar.collapsed", next ? "1" : "0");
+      } catch {
+        /* private mode */
+      }
+      return next;
+    });
+  }, []);
+  useEffect(() => {
+    const onScroll = (): void => setScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // global shortcut registry (NAVIGATION_MODEL §7): ⌘K, /, ?, g-prefix
   useEffect(() => {
     function isTyping(target: EventTarget | null): boolean {
@@ -353,15 +399,32 @@ export function AppShell({
       <DensityProvider density={density}>
         <ToastProvider>
           <div className="flex min-h-screen flex-col bg-surface-page">
-            <header className="sticky top-0 z-[var(--erp-z-raised)] flex items-center gap-3 border-b border-subtle bg-surface-card px-4 py-2">
+            <header
+              className={cn(
+                "sticky top-0 z-[var(--erp-z-raised)] flex h-[var(--erp-height-header)] items-center gap-3 border-b border-subtle bg-surface-card px-4",
+                scrolled && "shadow-e1",
+              )}
+            >
               {/* skip-to-content: FIRST tab stop, inside the header landmark
                   (axe region rule) — visible on focus only */}
               <a
                 href="#main-content"
-                className="absolute z-[var(--erp-z-toast)] m-2 rounded-md bg-primary-600 px-3 py-1.5 text-sm text-white opacity-0 focus:opacity-100 focus-visible:opacity-100"
+                className="absolute z-[var(--erp-z-toast)] m-2 rounded-md bg-primary-600 px-3 py-1.5 text-sm text-primary-foreground opacity-0 focus:opacity-100 focus-visible:opacity-100"
               >
                 {strings.skipToContent}
               </a>
+              {/* sidebar collapse toggle (desktop) — persisted per device */}
+              {hasNav && (
+                <button
+                  type="button"
+                  onClick={toggleCollapsed}
+                  aria-label={locale === "ar" ? "طي الشريط الجانبي" : "Toggle sidebar"}
+                  aria-pressed={collapsed}
+                  className="hidden h-8 w-8 items-center justify-center rounded-md text-gray-600 outline-none hover:bg-surface-sunken hover:text-gray-900 lg:inline-flex"
+                >
+                  <Icon name="panel-left" size={16} />
+                </button>
+              )}
               <span className="flex items-center gap-2 text-md font-semibold text-primary-900" data-visual-ready-brand>
                 {brand.logoUrl !== undefined ? (
                   <img src={brand.logoUrl} alt="" className="h-6 w-6" />
@@ -373,7 +436,7 @@ export function AppShell({
               <button
                 type="button"
                 onClick={() => setCommandOpen(true)}
-                className="flex items-center gap-2 rounded-md border border-subtle bg-surface-sunken px-2 py-1 text-xs text-gray-600 outline-none hover:border-strong"
+                className="hidden items-center gap-2 rounded-md border border-subtle bg-surface-sunken px-3 py-1.5 text-xs text-gray-600 outline-none transition-colors duration-[var(--erp-duration-base)] ease-standard hover:border-strong hover:text-gray-800 md:flex"
               >
                 <Icon name="search" size={14} />
                 <span>{strings.commandMenuLabel}</span>
@@ -382,8 +445,14 @@ export function AppShell({
               <div className="ms-auto flex items-center gap-2">{userMenu}</div>
             </header>
             <div className="flex flex-1">
-              <aside className="hidden lg:block" data-visual-ready="true">
-                {hasNav && <NavigationSidebar navigation={navigation} activePath={activePath} hrefFor={hrefFor} locale={locale} />}
+              <aside
+                className={cn(
+                  "hidden shrink-0 border-e border-subtle bg-surface-card lg:block",
+                  collapsed ? "w-[var(--erp-width-sidebar-collapsed)]" : "w-[var(--erp-width-sidebar)]",
+                )}
+                data-visual-ready="true"
+              >
+                {hasNav && <NavigationSidebar navigation={navigation} activePath={activePath} hrefFor={hrefFor} locale={locale} collapsed={collapsed} />}
               </aside>
               <main id="main-content" className="min-w-0 flex-1 px-4 py-6 lg:px-6">
                 {children}

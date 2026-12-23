@@ -67,7 +67,7 @@ export function SelectContent({
         sideOffset={4}
         collisionPadding={COLLISION_PADDING}
         className={cn(
-          "z-[var(--erp-z-dropdown)] max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-subtle bg-surface-card shadow-e3",
+          "z-[var(--erp-z-dropdown)] max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-hairline bg-surface-card shadow-e3",
           position === "popper" && "max-h-[min(18rem,var(--radix-select-content-available-height))]",
           className,
         )}
