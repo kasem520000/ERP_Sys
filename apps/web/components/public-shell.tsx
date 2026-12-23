@@ -8,6 +8,7 @@
  */
 import type { JSX, ReactNode } from "react";
 
+import { Icon } from "./client-ui";
 import { getDictionary, otherLocale, type Locale } from "../i18n/dictionaries";
 
 export interface PublicBrandingView {
@@ -68,8 +69,9 @@ export function PublicShell({
   locale: Locale;
   pagePath: string;
   title: string;
-  /** "card" = centered max-w-lg card (default); "page" = wide plain surface. */
-  layout?: "card" | "page";
+  /** "card" = centered max-w-lg card (default); "page" = wide plain surface;
+   *  "split" = UI-REDESIGN P6 auth layout: form column + brand identity panel. */
+  layout?: "card" | "page" | "split";
   /** PHASE-062 (W-211): the resolved tenant branding (null = the default brand). */
   branding?: PublicBrandingView | null;
   children: ReactNode;
@@ -101,7 +103,66 @@ export function PublicShell({
         </a>
       </header>
       <main className="flex flex-1 px-4 py-8">
-        {layout === "card" ? (
+        {layout === "split" ? (
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-stretch gap-8 lg:flex-row lg:items-center">
+            {/* form column (≈55%) */}
+            <div className="flex w-full flex-1 items-center justify-center">
+              <div className="w-full max-w-lg">
+                <div className="rounded-2xl border border-hairline bg-surface-card p-6 shadow-e4">
+                  {/* brand logomark inside the card (the P6 identity rule) */}
+                  <span
+                    className="mb-4 flex size-10 items-center justify-center rounded-lg bg-primary-600 text-base font-bold text-primary-foreground"
+                    style={accent !== null ? { backgroundColor: accent } : undefined}
+                  >
+                    {(branding !== null && branding !== undefined && branding.enabled && branding.tagline !== null
+                      ? branding.tagline
+                      : d.appTitle
+                    ).trim()
+                      .charAt(0)}
+                  </span>
+                  <h1 lang={locale} className="text-xl font-semibold leading-[var(--erp-leading-heading)] text-gray-900">
+                    {title}
+                  </h1>
+                  <div className="mt-4 flex flex-col gap-4">{children}</div>
+                </div>
+              </div>
+            </div>
+            {/* identity panel (≈45%) — teal-900 wash + geometric SVG + quote + trust points */}
+            <aside
+              aria-hidden="true"
+              className="relative hidden w-full max-w-sm flex-col justify-between gap-8 overflow-hidden rounded-2xl bg-primary-950 p-8 text-primary-50 lg:flex"
+            >
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(160deg,var(--erp-color-primary-900),transparent_70%)]" />
+              {/* light geometric weave (SVG only, low opacity) */}
+              <svg aria-hidden="true" className="absolute inset-0 h-full w-full opacity-10" width="100%" height="100%">
+                <defs>
+                  <pattern id="auth-weave" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M0 20L20 0L40 20L20 40Z" fill="none" stroke="currentColor" strokeWidth="1" />
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#auth-weave)" className="text-primary-200" />
+              </svg>
+              <div className="relative flex flex-col gap-2">
+                <span className="text-md font-semibold">{d.appTitle}</span>
+                <p lang={locale} className="text-sm leading-[var(--erp-leading-normal)] text-primary-100">
+                  {d.authPanelQuote}
+                </p>
+              </div>
+              <ul className="relative flex flex-col gap-4">
+                {([
+                  { icon: "ledger", key: "landingTrustCore" },
+                  { icon: "languages", key: "landingTrustBilingual" },
+                  { icon: "cloud-off", key: "landingTrustOffline" },
+                ] as const).map((point) => (
+                  <li key={point.key} className="flex items-start gap-3 text-sm text-primary-100">
+                    <Icon name={point.icon} size={20} className="mt-0.5 shrink-0 text-primary-300" />
+                    <span lang={locale}>{d[point.key]}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        ) : layout === "card" ? (
           <div className="flex w-full flex-1 items-center justify-center">
             <div className="w-full max-w-lg">
               <div className="rounded-lg border border-subtle bg-surface-card p-6 shadow-e3">

@@ -8,7 +8,7 @@
 import { notFound, redirect } from "next/navigation";
 import type { JSX } from "react";
 
-import { ErrorNotice } from "../../../components/notices";
+import { Icon } from "../../../components/client-ui";
 import { PublicShell } from "../../../components/public-shell";
 import { RegisterForm } from "../../../components/register-form";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
@@ -35,11 +35,27 @@ export default async function RegisterPage({
   const options = await fetchApi<RegistrationOptions>("platform/register/options");
 
   return (
-    <PublicShell locale={localeValue} pagePath="register" title={d.registerTitle}>
+    <PublicShell locale={localeValue} pagePath="register" title={d.registerTitle} layout="split">
       {options.ok ? (
         <RegisterForm locale={localeValue} options={options.data} />
       ) : (
-        <ErrorNotice>{d.registerErrorOptions}</ErrorNotice>
+        /* UI-REDESIGN P6 — the options-failure state: an elegant in-card
+           retry panel (warning icon + clear text + prominent retry), never a
+           half-empty screen. The retry link re-enters the page so the BFF
+           fetch re-runs server-side. */
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-warning-border bg-warning-bg px-4 py-6 text-center">
+          <Icon name="warning" size={24} className="text-warning-700" />
+          <p lang={locale} className="max-w-sm text-sm font-medium text-gray-900">
+            {d.registerErrorOptions}
+          </p>
+          <a
+            href={`/${localeValue}/register`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-e1 outline-none transition-colors duration-150 ease-standard hover:bg-primary-700 active:scale-[0.98]"
+          >
+            <Icon name="arrow-left-right" size={16} />
+            {d.retryLabel}
+          </a>
+        </div>
       )}
       <p className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
         <span>{d.registerLoginPrompt}</span>

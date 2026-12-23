@@ -2862,6 +2862,11 @@ export interface Dictionary {
   landingPlansIntro: string;
   landingPlansCta: string;
   landingFooterNote: string;
+  // UI-REDESIGN P6 — the hero product mock + the auth identity panel
+  landingMockSales: string;
+  landingMockCollections: string;
+  landingMockPosted: string;
+  authPanelQuote: string;
   landingSkipToRegister: string;
 
   checkoutTitle: string;
@@ -15997,7 +16002,7 @@ const ar: Dictionary = {
 
   landingKicker: "منصة ERP للأعمال في المنطقة",
   landingHeroTitle:
-    "منصة واحدة صارمة المحاسبة… تتحوّل إلى نشاطك التجاري",
+    "محاسبة دقيقة، تشغيل كامل — منصة واحدة لكل ما يخص نشاطك",
   landingHeroSubtitle:
     "قاعدة مالية موثوقة بقيد مزدوج ومحرك ترحيل مركزي، بواجهة عربية أولًا من اليمين إلى اليسار، وقوالب جاهزة لثلاثة عشر نشاطًا تجاريًا — من متجر التجزئة إلى المصنع والمعمل والمزرعة.",
   landingCtaStartFree: "ابدأ مجانًا",
@@ -16041,6 +16046,10 @@ const ar: Dictionary = {
   landingPlansIntro:
     "كل خطة تشمل النواة المحاسبية كاملة — الأسعار والحدود تُقرأ من إعداد الخطط (قيم تمهيدية OQ-002).",
   landingPlansCta: "مقارنة الخطط كاملة",
+  landingMockSales: "المبيعات",
+  landingMockCollections: "التحصيلات",
+  landingMockPosted: "تم ترحيل قيد اليوم بنجاح",
+  authPanelQuote: "سجل مالي واحد موثوق، بلغة فريقك، يعمل حتى دون اتصال.",
   landingFooterNote:
     "«المنصة» — منصة ERP شاملة للأعمال في المنطقة: محاسبة صارمة، تجارة ومخزون، خزينة وضرائب، تقارير، عمل دون اتصال، وتطبيقات سطح مكتب وأندرويد.",
   landingSkipToRegister: "انتقل مباشرة إلى التسجيل",
@@ -29082,7 +29091,7 @@ const en: Dictionary = {
   pricingGoLogin: "Sign in",
 
   landingKicker: "The ERP platform for regional businesses",
-  landingHeroTitle: "One rigorous core that becomes your business",
+  landingHeroTitle: "Precise accounting, complete operations — one platform for your entire business",
   landingHeroSubtitle:
     "A double-entry financial core with a centralized posting engine, an Arabic-first RTL-native experience, and ready templates for thirteen business activities — from the retail counter to the factory, clinic, and farm.",
   landingCtaStartFree: "Start free",
@@ -29126,6 +29135,10 @@ const en: Dictionary = {
   landingPlansIntro:
     "Every plan includes the full financial core — prices and limits render from the plan configuration (placeholder values, OQ-002).",
   landingPlansCta: "Full plan comparison",
+  landingMockSales: "Sales",
+  landingMockCollections: "Collections",
+  landingMockPosted: "Today's journal entry posted",
+  authPanelQuote: "One trustworthy ledger, in your team's language, online or off.",
   landingFooterNote:
     "\"the Platform\" — the regional business ERP: rigorous accounting, trade & inventory, treasury & tax, reporting, offline work, and desktop + Android apps.",
   landingSkipToRegister: "Skip straight to registration",

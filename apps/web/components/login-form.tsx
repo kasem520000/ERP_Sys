@@ -19,6 +19,7 @@ import { useState } from "react";
 import type { FormEvent, JSX } from "react";
 
 import { Button, Input } from "@erp/ui";
+import { Icon } from "./client-ui";
 
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import { isRecord, type LoginResult, type MfaBootstrapResult } from "../lib/api-types";
@@ -45,6 +46,7 @@ export function LoginForm({
   const [password, setPassword] = useState("");
   const [mfaCode, setMfaCode] = useState("");
   const [showMfa, setShowMfa] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -107,17 +109,30 @@ export function LoginForm({
         required
         value={email}
         onValueChange={setEmail}
+        prefix={<Icon name="mail" size={16} aria-hidden="true" />}
       />
-      <Input
-        id="login-password"
-        label={d.loginPasswordLabel}
-        type="password"
-        name="password"
-        autoComplete="current-password"
-        required
-        value={password}
-        onValueChange={setPassword}
-      />
+      <div className="relative">
+        <Input
+          id="login-password"
+          label={d.loginPasswordLabel}
+          type={showPassword ? "text" : "password"}
+          name="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onValueChange={setPassword}
+          prefix={<Icon name="lock" size={16} aria-hidden="true" />}
+          suffix={<span aria-hidden="true" className="inline-block w-4" />}
+        />
+        <button
+          type="button"
+          aria-label={showPassword ? d.loginMfaHide : d.loginMfaShow}
+          onClick={() => setShowPassword((v) => !v)}
+          className="absolute end-2 bottom-1 flex size-7 items-center justify-center rounded-md text-gray-500 outline-none hover:bg-surface-sunken hover:text-gray-700"
+        >
+          <Icon name={showPassword ? "eye-off" : "eye"} size={16} aria-hidden="true" />
+        </button>
+      </div>
       {showMfa && (
         <Input
           id="login-mfa"
@@ -133,20 +148,9 @@ export function LoginForm({
           onValueChange={setMfaCode}
         />
       )}
-      <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" variant="primary" loading={busy}>
-          {d.loginSubmit}
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={() => {
-            setShowMfa(!showMfa);
-          }}
-        >
-          {showMfa ? d.loginMfaHide : d.loginMfaShow}
-        </Button>
-      </div>
+      <Button type="submit" variant="primary" size="lg" block loading={busy}>
+        {d.loginSubmit}
+      </Button>
       {error !== null && <ErrorNotice>{error}</ErrorNotice>}
     </form>
   );
