@@ -35,21 +35,28 @@ export interface BadgeProps {
   mono?: boolean;
   /** Isolate mixed-script content (codes, numbers) — RTL §5. */
   bidiIsolate?: boolean;
+  /** Status dot — a 6px colored dot at the start (never emoji). */
+  dot?: boolean;
+  size?: "sm" | "md";
   className?: string;
 }
 
 /** Badge — counts/codes/categories; statuses MUST use DocumentStatusBadge. */
-export function Badge({ children, tone = "neutral", mono, bidiIsolate, className }: BadgeProps): JSX.Element {
+export function Badge({ children, tone = "neutral", mono, bidiIsolate, dot, size = "sm", className }: BadgeProps): JSX.Element {
   return (
     <span
       style={bidiIsolate ? bidiIsolateStyle : undefined}
       className={cn(
-        "inline-flex w-fit items-center gap-1 rounded-sm border px-1.5 py-0.5 text-xs leading-4",
+        "inline-flex w-fit items-center gap-1.5 rounded-full border px-2 py-0.5 leading-4",
+        size === "sm" ? "text-xs" : "text-sm leading-5",
         TONE_CLASSES[tone === "primary" ? "primary" : tone],
         mono && "font-mono tabular-nums",
         className,
       )}
     >
+      {dot === true && (
+        <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
+      )}
       {children}
     </span>
   );
@@ -60,6 +67,8 @@ export interface DocumentStatusBadgeProps {
   /** App-i18n resolved label (component ships the mapping, not translations). */
   label: string;
   showIcon?: boolean;
+  /** Status dot instead of the glyph (tables often prefer the quieter dot). */
+  dot?: boolean;
   size?: "sm" | "md";
   title?: string;
   className?: string;
@@ -70,6 +79,7 @@ export function DocumentStatusBadge({
   status,
   label,
   showIcon = true,
+  dot = false,
   size = "sm",
   title,
   className,
@@ -81,13 +91,17 @@ export function DocumentStatusBadge({
     <span
       title={title ?? label}
       className={cn(
-        "inline-flex w-fit items-center gap-1 rounded-sm border px-1.5 py-0.5",
+        "inline-flex w-fit items-center gap-1.5 rounded-full border px-2 py-0.5",
         TONE_CLASSES[style.tone],
         size === "sm" ? "text-xs leading-4" : "text-sm leading-5",
         className,
       )}
     >
-      {showIcon && <Icon name={style.icon} size={12} />}
+      {dot ? (
+        <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
+      ) : (
+        showIcon && <Icon name={style.icon} size={12} />
+      )}
       <span className={cn(style.strikethrough === true && "line-through")}>{label}</span>
     </span>
   );

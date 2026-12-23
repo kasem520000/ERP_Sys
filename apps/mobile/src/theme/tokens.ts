@@ -48,6 +48,7 @@ export const colors = {
     800: "#134E4A",
     900: "#042F2E",
     950: "#032726",
+    hover: "#115E59",
   },
   accent: {
     50: "#F0F9FF",

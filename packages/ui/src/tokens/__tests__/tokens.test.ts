@@ -27,6 +27,7 @@ const EXPECTED: Record<string, string> = {
   "--erp-color-primary-800": "#134E4A",
   "--erp-color-primary-900": "#042F2E",
   "--erp-color-primary-950": "#032726",
+  "--erp-color-primary-hover": "#115E59",
   // §1b secondary accent — deep sky (analytics secondary)
   "--erp-color-accent-50": "#F0F9FF",
   "--erp-color-accent-100": "#E0F2FE",

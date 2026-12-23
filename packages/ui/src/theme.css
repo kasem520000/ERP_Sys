@@ -24,6 +24,7 @@
   --color-primary-950: var(--erp-color-primary-950);
   /* base steps — `text-primary`/`outline-primary` resolve to the action teal */
   --color-primary: var(--erp-color-primary-600);
+  --color-primary-hover: var(--erp-color-primary-hover);
 
   /* §1b secondary accent — deep sky (analytics secondary, distinctions) */
   --color-accent-50: var(--erp-color-accent-50);

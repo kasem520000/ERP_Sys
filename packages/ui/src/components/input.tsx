@@ -156,7 +156,8 @@ export function Input({
         style={bidiIsolate ? bidiIsolateStyle : undefined}
         className={cn(
           "w-full rounded-md border border-default bg-surface-card px-3 text-sm text-gray-900 outline-none placeholder:text-gray-400",
-          "hover:border-strong focus:border-primary-600",
+          "hover:border-strong focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20",
+          "aria-[invalid=true]:border-danger-700 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-danger-700/15",
           "disabled:cursor-not-allowed disabled:border-subtle disabled:bg-surface-sunken disabled:text-gray-400",
           "read-only:bg-surface-sunken",
           "aria-[invalid=true]:border-danger-700",
@@ -218,8 +219,8 @@ export function Textarea({
         aria-describedby={hint !== undefined || error !== undefined ? `${fieldId}-hint ${fieldId}-error` : undefined}
         className={cn(
           "w-full resize-y rounded-md border border-default bg-surface-card px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400",
-          "hover:border-strong focus:border-primary-600 disabled:bg-surface-sunken disabled:text-gray-400",
-          "aria-[invalid=true]:border-danger-700",
+          "hover:border-strong focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 disabled:bg-surface-sunken disabled:text-gray-400",
+          "aria-[invalid=true]:border-danger-700 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-danger-700/15",
         )}
       />
       {remaining !== undefined && remaining <= 20 && (
@@ -329,7 +330,7 @@ export function SearchInput({
         aria-label={label ?? placeholder}
         className={cn(
           "w-full rounded-md border border-default bg-surface-card ps-9 pe-8 text-sm text-gray-900 outline-none placeholder:text-gray-400",
-          "hover:border-strong focus:border-primary-600 disabled:bg-surface-sunken disabled:text-gray-400",
+          "hover:border-strong focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 disabled:bg-surface-sunken disabled:text-gray-400",
           controlCx,
         )}
       />

@@ -151,6 +151,11 @@ import {
   // PHASE-060 (W-185 — T-12) nav icon: the forecast up-trend — a growth
   // concept, never a playback directional; never mirrors.
   TrendingUp,
+  // UI-REDESIGN Phase 2 (registry review entries — non-directional:
+  // KPI delta glyphs + external-link affordance; tested AR+EN).
+  TrendingDown,
+  ArrowUpRight,
+  ArrowDownRight,
   // PHASE-061 (W-203 — T-13) nav icon: the receipt printer — a hardware
   // concept, non-directional; never mirrors.
   Printer,
@@ -348,6 +353,9 @@ export const ICON_REGISTRY = {
   // sales-forecast console's up-trend glyph — non-directional (a growth arrow
   // is NOT a playback directional; tested AR+EN like every nav icon).
   "trending-up": TrendingUp,
+  "trending-down": TrendingDown,
+  "arrow-up-right": ArrowUpRight,
+  "arrow-down-right": ArrowDownRight,
   // PHASE-061 (W-203 — T-13) nav icon (one-line registry review entry): the
   // POS hardware panel's printer glyph — non-directional (a device concept,
   // never a playback directional; tested AR+EN like every nav icon).

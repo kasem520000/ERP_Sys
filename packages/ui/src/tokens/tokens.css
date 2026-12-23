@@ -17,6 +17,9 @@
   --erp-color-primary-800: #134E4A;
   --erp-color-primary-900: #042F2E;
   --erp-color-primary-950: #032726;
+  /* Button hover anchor — a DARKER teal in BOTH modes (the dark scope
+     re-binds 700/800/900 for TEXT; the button hover may never go light). */
+  --erp-color-primary-hover: #115E59;
 
   /* §1b Secondary accent — deep sky (analytics secondary, distinctions).
      Teal stays identity/actions ONLY; accent never carries success/info. */
@@ -232,6 +235,8 @@
   --erp-color-primary-700: #5EEAD4;
   --erp-color-primary-800: #99F6E4;
   --erp-color-primary-900: #99F6E4;
+  /* §1 button hover — stays a darker teal on dark surfaces too */
+  --erp-color-primary-hover: #134E4A;
 
   /* §1b Secondary accent — the TEXT-SERVING steps re-bind to the
      dark-surface sky lights (mirrors the primary re-bind pattern). */

@@ -13,7 +13,7 @@ import {
   NumberInput, SearchInput, MoneyInput, Select, Combobox, Checkbox, RadioGroup, Switch,
   DatePicker, DateRangePicker, Dialog, Drawer, Tooltip, Popover, Tabs, ToastProvider, useToast,
   EmptyState, LoadingState, ErrorState, Breadcrumbs, Pagination, DataTable,
-  CommandMenu, NavigationSidebar, AppShell, Icon,
+  CommandMenu, NavigationSidebar, AppShell, Icon, Card, CardHeader, CardContent, CardFooter, KpiStatCard,
 } from "../index";
 import { NAV_ITEMS, resolveNavigation as resolveNav } from "@erp/contracts";
 
@@ -46,17 +46,69 @@ interface DemoRow {
 const demoRows: DemoRow[] = documentRows.map((r) => ({ ...r }));
 
 export const Buttons: StoryFn = () => (
-  <div className="flex flex-col gap-3">
-    <Button variant="primary">حفظ / Save</Button>
-    <Button variant="secondary">إلغاء / Cancel</Button>
-    <Button variant="ghost">تخطي / Skip</Button>
-    <Button variant="danger">حذف / Delete</Button>
-    <Button variant="primary" iconStart="plus">فاتورة جديدة / New invoice</Button>
-    <IconButton icon="search" label="بحث / Search" variant="secondary" />
+  <div className="flex flex-col gap-6">
+    {/* variants × states — the full hierarchy (one primary per region) */}
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="primary" iconStart="plus">فاتورة جديدة</Button>
+      <Button variant="secondary">إلغاء</Button>
+      <Button variant="ghost">تخطي</Button>
+      <Button variant="danger">حذف</Button>
+      <Button variant="link">عرض الكل</Button>
+    </div>
+    {/* sizes */}
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="secondary" size="sm">صغير 28</Button>
+      <Button variant="secondary" size="md">قياسي</Button>
+      <Button variant="primary" size="lg" iconEnd="arrow-end">ابدأ مجاناً</Button>
+    </div>
+    {/* states */}
+    <div className="flex flex-wrap items-center gap-3">
+      <Button loading>جارٍ الحفظ…</Button>
+      <Button disabled>معطّل</Button>
+      <IconButton icon="search" label="بحث" variant="secondary" />
+      <IconButton icon="filter" label="تصفية" variant="ghost" size="sm" />
+    </div>
+    {/* block — opt-in full width */}
+    <div className="w-64">
+      <Button variant="primary" block>تسجيل الدخول</Button>
+    </div>
   </div>
 );
 export const ButtonsLoading: StoryFn = () => <Button loading>جارٍ الحفظ / Saving…</Button>;
 export const ButtonsDisabled: StoryFn = () => <Button disabled>معطل / Disabled</Button>;
+
+export const Cards: StoryFn = () => (
+  <div className="grid gap-6 md:grid-cols-2">
+    <Card>
+      <CardHeader
+        title="حساب المبيعات"
+        description="إجمالي فواتير البيع المرحّلة هذا الشهر"
+        actions={<Badge tone="primary" dot>مباشر</Badge>}
+      />
+      <CardContent>
+        <p className="text-sm text-gray-700">نص جسم البطاقة — كل قيمة لونية تُقرأ من التوكنز.</p>
+      </CardContent>
+      <CardFooter>
+        <p className="text-xs text-gray-600">تذييل بخلفية غائرة</p>
+      </CardFooter>
+    </Card>
+    <Card interactive>
+      <CardHeader title="بطاقة تفاعلية" description="hover يرفع الظل e2 ← e3" />
+      <CardContent>
+        <p className="text-sm text-gray-700">تُستخدم حيث يوجد إجراء تنقل حقيقي فقط.</p>
+      </CardContent>
+    </Card>
+  </div>
+);
+
+export const KpiCards: StoryFn = () => (
+  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <KpiStatCard label="صافي المبيعات" value="1,284,500" delta="+12.4%" trend="up" caption="مقارنة بالربع السابق" icon="trending-up" />
+    <KpiStatCard label="المستحقات" value="342,120" delta="-3.1%" trend="down" caption="مقارنة بالربع السابق" icon="banknote" />
+    <KpiStatCard label="عدد الفواتير" value="2,418" delta="0.0%" trend="flat" caption="مقارنة بالربع السابق" icon="receipt" />
+    <KpiStatCard label="متوسط القيمة" value="531.30" caption="لكل فاتورة" icon="calculator" />
+  </div>
+);
 
 export const Inputs: StoryFn = () => (
   <div className="flex w-96 flex-col gap-4">
@@ -177,9 +229,9 @@ export const Toasts: StoryFn = () => <ToastProvider testMode><ToastDemo /></Toas
 
 export const States: StoryFn = () => (
   <div className="flex flex-wrap items-start gap-8">
-    <div className="w-64"><EmptyState title="لا توجد بيانات / No data" description="أنشئ أول سجل" primaryAction={<Button size="sm">إنشاء / Create</Button>} /></div>
+    <div className="w-64"><EmptyState title="لا حركات بعد" description="سجّل أول قيد وسيظهر هنا" primaryAction={<Button size="sm" variant="primary">إنشاء أول قيد</Button>} /></div>
     <div className="w-64"><LoadingState variant="table" rows={4} /></div>
-    <div className="w-64"><ErrorState title="تعذر التحميل / Failed" retry={<Button size="sm">إعادة / Retry</Button>} /></div>
+    <div className="w-64"><ErrorState title="تعذر التحميل" detail="تعذر الاتصال بالخادم — أعد المحاولة" retry={<Button size="sm" variant="secondary">إعادة المحاولة</Button>} /></div>
   </div>
 );
 

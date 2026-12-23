@@ -190,8 +190,8 @@ export function Combobox({
             disabled={disabled}
             className={cn(
               "flex w-full items-center justify-between gap-2 rounded-md border border-default bg-surface-card px-3 text-sm text-gray-900 outline-none",
-              "hover:border-strong data-[placeholder]:text-gray-500 disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-gray-400",
-              "aria-[invalid=true]:border-danger-700",
+              "hover:border-strong focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 data-[placeholder]:text-gray-500 disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-gray-400",
+              "aria-[invalid=true]:border-danger-700 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-danger-700/15",
               controlCx,
             )}
             data-placeholder={state.selected === undefined ? "true" : undefined}

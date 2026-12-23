@@ -16,6 +16,7 @@ export function EmptyState({
   title,
   description,
   primaryAction,
+  secondaryAction,
   className,
 }: {
   icon?: IconName;
@@ -23,14 +24,27 @@ export function EmptyState({
   title: string;
   description?: string;
   primaryAction?: ReactNode;
+  secondaryAction?: ReactNode;
   className?: string;
 }): JSX.Element {
   return (
-    <div className={cn("flex flex-col items-center justify-center gap-2 py-12 text-center", className)}>
-      <Icon name={icon} size={24} className="text-gray-400" />
-      <p className="text-sm font-medium text-gray-800">{title}</p>
-      {description !== undefined && <p className="max-w-sm text-xs text-gray-600">{description}</p>}
-      {primaryAction !== undefined && <div className="mt-2">{primaryAction}</div>}
+    <div className={cn("flex flex-col items-center justify-center gap-3 py-12 text-center", className)}>
+      <span
+        aria-hidden="true"
+        className="flex size-16 items-center justify-center rounded-full bg-surface-sunken"
+      >
+        <Icon name={icon} size={24} className="text-gray-400" />
+      </span>
+      <div className="flex flex-col items-center gap-1">
+        <p className="text-sm font-semibold text-gray-800">{title}</p>
+        {description !== undefined && <p className="max-w-sm text-sm text-gray-600">{description}</p>}
+      </div>
+      {(primaryAction !== undefined || secondaryAction !== undefined) && (
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
+          {primaryAction}
+          {secondaryAction}
+        </div>
+      )}
     </div>
   );
 }
@@ -51,10 +65,10 @@ export function LoadingState({
         grid ? (
           <div
             key={i}
-            className="h-[var(--erp-density-row-height)] w-full animate-pulse rounded-sm bg-gray-100 motion-reduce:animate-none motion-reduce:bg-gray-100"
+            className="h-[var(--erp-density-row-height)] w-full animate-pulse rounded-md bg-gray-100 motion-reduce:animate-none"
           />
         ) : (
-          <div key={i} className="h-4 w-2/3 animate-pulse rounded-sm bg-gray-100 motion-reduce:animate-none" />
+          <div key={i} className="h-4 w-2/3 animate-pulse rounded-md bg-gray-100 motion-reduce:animate-none" />
         ),
       )}
     </div>
@@ -74,11 +88,18 @@ export function ErrorState({
   className?: string;
 }): JSX.Element {
   return (
-    <div role="alert" className={cn("flex flex-col items-center justify-center gap-2 py-12 text-center", className)}>
-      <Icon name="alert" size={24} className="text-danger-700" />
-      <p className="text-sm font-medium text-gray-900">{title}</p>
-      {detail !== undefined && <p className="max-w-md text-xs text-gray-600">{detail}</p>}
-      {retry !== undefined && <div className="mt-2">{retry}</div>}
+    <div role="alert" className={cn("flex flex-col items-center justify-center gap-3 py-12 text-center", className)}>
+      <span
+        aria-hidden="true"
+        className="flex size-16 items-center justify-center rounded-full bg-danger-bg"
+      >
+        <Icon name="alert" size={24} className="text-danger-700" />
+      </span>
+      <div className="flex flex-col items-center gap-1">
+        <p className="text-sm font-semibold text-gray-900">{title}</p>
+        {detail !== undefined && <p className="max-w-md text-sm text-gray-600">{detail}</p>}
+      </div>
+      {retry !== undefined && <div className="mt-1">{retry}</div>}
     </div>
   );
 }

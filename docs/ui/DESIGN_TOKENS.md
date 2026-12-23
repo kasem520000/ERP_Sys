@@ -34,6 +34,8 @@ confused with brand chrome.
 Contrast notes (vs `#FFFFFF`): primary-600 ≈ 5.5:1 (passes AA text/UI), primary-700
 ≈ 7.4:1. White text on primary-600 buttons ≈ 5.5:1 — AA compliant at all text sizes.
 
+| `--erp-color-primary-hover` | `#115E59` | Primary button hover (dark scope re-binds to `#134E4A` — hover never goes light) |
+
 ### 1b. Color — secondary accent (deep sky)
 
 Analytics secondary + visual distinction ramp. **Teal stays identity/actions only** —
