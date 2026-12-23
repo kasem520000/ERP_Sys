@@ -73,7 +73,7 @@ export default async function LoginPage({
   const next = safeNext((await searchParams).next, localeValue);
 
   return (
-    <PublicShell locale={localeValue} pagePath="login" title={d.loginTitle} branding={branding}>
+    <PublicShell locale={localeValue} pagePath="login" title={d.loginTitle} layout="split" branding={branding}>
       <LoginForm locale={localeValue} next={next} />
       <p>
         <a

@@ -29,6 +29,8 @@ export interface InputProps {
   bidiIsolate?: boolean;
   prefix?: ReactNode;
   suffix?: ReactNode;
+  /** Interactive end-of-field control (password reveal, clear) — pointer events ON. */
+  suffixAction?: ReactNode;
   type?: "text" | "password" | "email" | "tel" | "url";
   inputMode?: "text" | "decimal" | "numeric";
   autoComplete?: string;
@@ -106,6 +108,7 @@ export function Input({
   bidiIsolate,
   prefix,
   suffix,
+  suffixAction,
   type = "text",
   inputMode,
   autoComplete,
@@ -131,7 +134,7 @@ export function Input({
       className={className}
     >
       {prefix !== undefined && (
-        <span className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-2 text-sm text-gray-500">
+        <span className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-gray-500">
           {prefix}
         </span>
       )}
@@ -163,8 +166,9 @@ export function Input({
           "aria-[invalid=true]:border-danger-700",
           controlCx,
           mono && "font-mono tabular-nums",
-          prefix !== undefined && "ps-8",
+          prefix !== undefined && "ps-10",
           suffix !== undefined && "pe-10",
+          suffixAction !== undefined && "pe-10",
         )}
         {...rest}
       />
@@ -172,6 +176,9 @@ export function Input({
         <span className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-sm text-gray-500">
           {suffix}
         </span>
+      )}
+      {suffixAction !== undefined && (
+        <span className="absolute inset-y-0 end-0 flex items-center pe-1.5">{suffixAction}</span>
       )}
     </FieldShell>
   );

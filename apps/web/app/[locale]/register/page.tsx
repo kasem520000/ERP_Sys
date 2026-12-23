@@ -35,7 +35,7 @@ export default async function RegisterPage({
   const options = await fetchApi<RegistrationOptions>("platform/register/options");
 
   return (
-    <PublicShell locale={localeValue} pagePath="register" title={d.registerTitle}>
+    <PublicShell locale={localeValue} pagePath="register" title={d.registerTitle} layout="split">
       {options.ok ? (
         <RegisterForm locale={localeValue} options={options.data} />
       ) : (

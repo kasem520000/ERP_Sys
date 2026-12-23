@@ -2838,6 +2838,14 @@ export interface Dictionary {
   landingTrustBilingual: string;
   landingTrustIndustries: string;
   landingTrustOffline: string;
+  landingStatIndustries: string;
+  landingStatCountries: string;
+  landingStatPlans: string;
+  landingMockBadgePosted: string;
+  landingMockKpiLabel: string;
+  loginPasswordShow: string;
+  loginPasswordHide: string;
+  loginRememberMe: string;
   landingFeaturesHeading: string;
   landingFeaturesIntro: string;
   landingFeatureCoreTitle: string;
@@ -16008,6 +16016,14 @@ const ar: Dictionary = {
   landingTrustBilingual: "عربي/إنجليزي كامل مع RTL أصيل وطباعة عربية صحيحة",
   landingTrustIndustries: "قوالب صناعات جاهزة — إعدادات لا فروع كود",
   landingTrustOffline: "نقاط البيع والمبيعات الميدانية تعمل دون اتصال",
+  landingStatIndustries: "قالب صناعة جاهز",
+  landingStatCountries: "دولة مدعومة",
+  landingStatPlans: "باقة اشتراك مرنة",
+  landingMockBadgePosted: "تم ترحيل القيد بنجاح",
+  landingMockKpiLabel: "صافي المبيعات",
+  loginPasswordShow: "إظهار كلمة المرور",
+  loginPasswordHide: "إخفاء كلمة المرور",
+  loginRememberMe: "تذكرني",
   landingFeaturesHeading: "لماذا هذه المنصة؟",
   landingFeaturesIntro:
     "أربعة أعمدة صمّمت لأعمال تنمو: من كاونتر واحد إلى فروع متعددة ومصنع ومندوبين ومزارع — على نفس النواة المالية الصارمة.",
@@ -29093,6 +29109,14 @@ const en: Dictionary = {
   landingTrustBilingual: "Full Arabic/English with native RTL and correct printing",
   landingTrustIndustries: "Industry templates — configuration, never code forks",
   landingTrustOffline: "POS and field sales keep selling offline",
+  landingStatIndustries: "ready industry templates",
+  landingStatCountries: "supported countries",
+  landingStatPlans: "flexible plans",
+  landingMockBadgePosted: "Journal entry posted",
+  landingMockKpiLabel: "Net sales",
+  loginPasswordShow: "Show password",
+  loginPasswordHide: "Hide password",
+  loginRememberMe: "Remember me",
   landingFeaturesHeading: "Why this platform",
   landingFeaturesIntro:
     "Four pillars designed for growing businesses: from one counter to multi-branch, factory, field reps, and farms — on the same rigorous financial core.",

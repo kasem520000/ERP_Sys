@@ -13,7 +13,7 @@
 import { useState } from "react";
 import type { FormEvent, JSX } from "react";
 
-import { Button, Input, Select } from "@erp/ui";
+import { Button, Icon, Input, Select } from "@erp/ui";
 
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type { RegisterResult, RegistrationOptions } from "../lib/api-types";
@@ -134,6 +134,7 @@ export function RegisterForm({
         required
         value={businessName}
         onValueChange={setBusinessName}
+        prefix={<Icon name="building" size={16} />}
       />
       <Input
         id="reg-business-name-ar"
@@ -205,52 +206,55 @@ export function RegisterForm({
         />
       )}
 
-      <fieldset className="mt-2 flex flex-col gap-4 border-t border-subtle pt-4">
-        <legend className="text-md font-semibold text-gray-900">{d.registerOwnerSection}</legend>
-        <Input
-          id="reg-owner-email"
-          label={d.registerOwnerEmailLabel}
-          type="email"
-          name="ownerEmail"
-          autoComplete="email"
-          required
-          value={ownerEmail}
-          onValueChange={setOwnerEmail}
-        />
-        <Input
-          id="reg-owner-name"
-          label={d.registerOwnerNameLabel}
-          type="text"
-          name="ownerFullName"
-          autoComplete="name"
-          required
-          value={ownerFullName}
-          onValueChange={setOwnerFullName}
-        />
-        <Input
-          id="reg-owner-password"
-          label={d.loginPasswordLabel}
-          type="password"
-          name="ownerPassword"
-          autoComplete="new-password"
-          required
-          hint={d.acceptPasswordHint}
-          value={ownerPassword}
-          onValueChange={setOwnerPassword}
-        />
+      <fieldset className="mt-2 flex flex-col gap-4 rounded-xl border border-subtle bg-surface-sunken/50 p-4">
+        <legend className="flex items-center gap-2 px-1 text-md font-semibold text-gray-900">
+          <Icon name="user-cog" size={16} className="text-primary-700" />
+          {d.registerOwnerSection}
+        </legend>
+        <div className="flex flex-col gap-4 rounded-lg border border-subtle bg-surface-card p-4">
+          <Input
+            id="reg-owner-email"
+            label={d.registerOwnerEmailLabel}
+            type="email"
+            name="ownerEmail"
+            autoComplete="email"
+            required
+            value={ownerEmail}
+            onValueChange={setOwnerEmail}
+            placeholder="name@company.com"
+            prefix={<Icon name="mail" size={16} />}
+          />
+          <Input
+            id="reg-owner-name"
+            label={d.registerOwnerNameLabel}
+            type="text"
+            name="ownerFullName"
+            autoComplete="name"
+            required
+            value={ownerFullName}
+            onValueChange={setOwnerFullName}
+            prefix={<Icon name="users" size={16} />}
+          />
+          <Input
+            id="reg-owner-password"
+            label={d.loginPasswordLabel}
+            type="password"
+            name="ownerPassword"
+            autoComplete="new-password"
+            required
+            hint={d.acceptPasswordHint}
+            value={ownerPassword}
+            onValueChange={setOwnerPassword}
+            placeholder="••••••••••"
+            prefix={<Icon name="lock" size={16} />}
+          />
+        </div>
       </fieldset>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" variant="primary" loading={busy}>
-          {d.registerSubmit}
-        </Button>
-        <a
-          href={`/${locale}/login`}
-          className="text-sm text-primary-700 underline-offset-2 hover:underline"
-        >
-          {d.registerGoLogin}
-        </a>
-      </div>
+      <Button type="submit" variant="primary" size="lg" block loading={busy}>
+        {d.registerSubmit}
+      </Button>
+      <p className="text-center text-sm text-gray-600">{d.registerLoginPrompt}</p>
       {error !== null && <ErrorNotice>{error}</ErrorNotice>}
     </form>
   );

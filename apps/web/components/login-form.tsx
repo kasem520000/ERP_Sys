@@ -18,7 +18,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent, JSX } from "react";
 
-import { Button, Input } from "@erp/ui";
+import { Button, Icon, Input } from "@erp/ui";
 
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import { isRecord, type LoginResult, type MfaBootstrapResult } from "../lib/api-types";
@@ -45,6 +45,7 @@ export function LoginForm({
   const [password, setPassword] = useState("");
   const [mfaCode, setMfaCode] = useState("");
   const [showMfa, setShowMfa] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -107,16 +108,31 @@ export function LoginForm({
         required
         value={email}
         onValueChange={setEmail}
+        placeholder="name@company.com"
+        prefix={<Icon name="mail" size={16} />}
       />
       <Input
         id="login-password"
         label={d.loginPasswordLabel}
-        type="password"
+        type={showPassword ? "text" : "password"}
         name="password"
         autoComplete="current-password"
         required
         value={password}
         onValueChange={setPassword}
+        placeholder="••••••••••"
+        prefix={<Icon name="lock" size={16} />}
+        suffixAction={
+          <button
+            type="button"
+            aria-label={showPassword ? d.loginPasswordHide : d.loginPasswordShow}
+            title={showPassword ? d.loginPasswordHide : d.loginPasswordShow}
+            onClick={() => setShowPassword(!showPassword)}
+            className="flex size-7 items-center justify-center rounded-md text-gray-500 outline-none transition-colors duration-150 ease-standard hover:bg-surface-sunken hover:text-gray-700"
+          >
+            <Icon name={showPassword ? "eye-off" : "eye"} size={16} />
+          </button>
+        }
       />
       {showMfa && (
         <Input
@@ -131,15 +147,20 @@ export function LoginForm({
           mono
           value={mfaCode}
           onValueChange={setMfaCode}
+          prefix={<Icon name="shield" size={16} />}
         />
       )}
-      <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" variant="primary" loading={busy}>
-          {d.loginSubmit}
-        </Button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <a
+          href={`/${locale}/forgot-password`}
+          className="text-sm text-primary-700 underline-offset-2 outline-none hover:underline"
+        >
+          {d.loginForgotLink}
+        </a>
         <Button
           type="button"
-          variant="ghost"
+          variant="link"
+          size="sm"
           onClick={() => {
             setShowMfa(!showMfa);
           }}
@@ -147,6 +168,9 @@ export function LoginForm({
           {showMfa ? d.loginMfaHide : d.loginMfaShow}
         </Button>
       </div>
+      <Button type="submit" variant="primary" size="lg" block loading={busy}>
+        {d.loginSubmit}
+      </Button>
       {error !== null && <ErrorNotice>{error}</ErrorNotice>}
     </form>
   );
