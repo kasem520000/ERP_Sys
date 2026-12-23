@@ -133,7 +133,7 @@ export function ShiftPanel({
 
   return (
     <section
-      className={cn("rounded-lg border bg-surface", className)}
+      className={cn("rounded-lg border bg-surface-card", className)}
       aria-label={labels.title}
       data-testid="shift-panel"
       data-shift-status={shift.status}
@@ -146,8 +146,8 @@ export function ShiftPanel({
             shift.status === "OPEN"
               ? "bg-primary-600/10 text-primary-700"
               : shift.status === "CLOSED"
-                ? "bg-success/10 text-success"
-                : "bg-surface-muted text-muted-foreground",
+                ? "bg-success-bg text-success-700"
+                : "bg-surface-muted text-gray-600",
           )}
           data-testid="shift-panel-status"
         >
@@ -176,10 +176,10 @@ export function ShiftPanel({
           currency={shift.currency}
         />
         <div className="flex flex-col">
-          <span className="text-xs text-muted-foreground">{labels.expected}</span>
+          <span className="text-xs text-gray-600">{labels.expected}</span>
           <span className="font-mono text-sm tabular-nums" dir="ltr">
             {formatMoneyDisplay(expected, minorUnits)}{" "}
-            <span className="text-xs text-muted-foreground">{shift.currency}</span>
+            <span className="text-xs text-gray-600">{shift.currency}</span>
           </span>
         </div>
       </div>
@@ -187,7 +187,7 @@ export function ShiftPanel({
       {shift.status === "OPEN" ? (
         <div className="flex flex-col gap-4 border-t px-4 py-4">
           <h3 className="text-sm font-semibold">{labels.captureTitle}</h3>
-          <p className="text-xs text-muted-foreground">{labels.captureHint}</p>
+          <p className="text-xs text-gray-600">{labels.captureHint}</p>
           <div className="grid gap-3 sm:grid-cols-3">
             <MoneyInput
               label={labels.capturedIn}
@@ -256,11 +256,11 @@ export function ShiftPanel({
             aria-live="polite"
           >
             {difference === null ? (
-              <span className="text-xs text-muted-foreground">{labels.varianceNote}</span>
+              <span className="text-xs text-gray-600">{labels.varianceNote}</span>
             ) : hasVariance ? (
               <>
                 <span className="flex flex-col">
-                  <span className="text-xs text-muted-foreground">{labels.difference}</span>
+                  <span className="text-xs text-gray-600">{labels.difference}</span>
                   <span className="font-mono text-sm tabular-nums text-finance-negative" dir="ltr">
                     {formatMoneyDisplay(difference, minorUnits)} {shift.currency}
                   </span>
@@ -268,7 +268,7 @@ export function ShiftPanel({
                 <span className="text-xs text-finance-negative">{labels.varianceNote}</span>
               </>
             ) : (
-              <span className="text-xs font-medium text-success">{labels.balanced}</span>
+              <span className="text-xs font-medium text-success-700">{labels.balanced}</span>
             )}
             <Button
               variant="primary"
@@ -302,26 +302,26 @@ export function ShiftPanel({
               currency={shift.countedAmount === null ? "" : shift.currency}
             />
             <div className="flex flex-col">
-              <span className="text-xs text-muted-foreground">{labels.difference}</span>
+              <span className="text-xs text-gray-600">{labels.difference}</span>
               <span
                 className={cn(
                   "font-mono text-sm tabular-nums",
                   shift.difference !== null && compareExact(shift.difference, "0") !== 0
                     ? "text-finance-negative"
-                    : "text-success",
+                    : "text-success-700",
                 )}
                 dir="ltr"
               >
                 {shift.difference === null ? "—" : formatMoneyDisplay(shift.difference, minorUnits)}{" "}
-                <span className="text-xs text-muted-foreground">{shift.currency}</span>
+                <span className="text-xs text-gray-600">{shift.currency}</span>
               </span>
             </div>
             <div className="flex flex-col sm:col-span-2">
-              <span className="text-xs text-muted-foreground">{labels.closeReason}</span>
+              <span className="text-xs text-gray-600">{labels.closeReason}</span>
               <span className="text-sm">{shift.closeReason ?? "—"}</span>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground">{labels.closedNote}</p>
+          <p className="text-xs text-gray-600">{labels.closedNote}</p>
         </div>
       )}
     </section>
@@ -339,9 +339,9 @@ function SummaryCell({
 }): JSX.Element {
   return (
     <div className="flex flex-col">
-      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className="text-xs text-gray-600">{label}</span>
       <span className="font-mono text-sm tabular-nums" dir="ltr">
-        {value} <span className="text-xs text-muted-foreground">{currency}</span>
+        {value} <span className="text-xs text-gray-600">{currency}</span>
       </span>
     </div>
   );

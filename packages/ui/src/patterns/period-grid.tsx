@@ -253,7 +253,7 @@ export function PeriodGrid({
               <td
                 role="gridcell"
                 colSpan={periods.length + 2 + (canRemove ? 1 : 0)}
-                className="px-3 py-4 text-center text-sm text-muted-foreground"
+                className="px-3 py-4 text-center text-sm text-gray-600"
                 data-testid="period-grid-empty"
               >
                 {emptyLabel}
@@ -271,7 +271,7 @@ export function PeriodGrid({
               >
                 <td
                   role="gridcell"
-                  className="sticky start-0 z-10 bg-surface px-3 py-1.5 text-start"
+                  className="sticky start-0 z-10 bg-surface-card px-3 py-1.5 text-start"
                 >
                   {row.dimensionLabel}
                 </td>

@@ -188,7 +188,7 @@ export function DataTable<Row>({
   }
 
   return (
-    <div className={cn("relative w-full overflow-hidden rounded-lg border border-subtle bg-surface-card", className)}>
+    <div className={cn("relative w-full overflow-hidden rounded-xl border border-hairline bg-surface-card shadow-e2", className)}>
       {selectionLabel !== undefined && selected !== undefined && selected.size > 0 && (
         <p aria-live="polite" className="absolute inset-x-0 top-0 z-[var(--erp-z-raised)] bg-primary-50 px-3 py-1 text-xs text-primary-800">
           {selectionLabel(selected.size)}
@@ -213,7 +213,7 @@ export function DataTable<Row>({
         >
           <div
             role="row"
-            className="sticky top-0 z-[var(--erp-z-raised)] grid bg-surface-sunken"
+            className="sticky top-0 z-[var(--erp-z-raised)] grid border-b border-default bg-surface-sunken shadow-e1"
             style={{ gridTemplateColumns: gridTemplate(columns, selected !== undefined, rowActions !== undefined) }}
           >
             {selected !== undefined && onSelectedChange !== undefined && (
@@ -306,9 +306,10 @@ export function DataTable<Row>({
                   aria-rowindex={rowIndex + 1}
                   data-row-index={rowIndex}
                   className={cn(
-                    "absolute inset-x-0 grid border-b border-subtle",
+                    "absolute inset-x-0 grid border-b border-subtle transition-colors duration-[var(--erp-duration-base)] ease-standard",
+                    "hover:bg-primary-50/40",
                     rowIndex % 2 === 1 && "bg-gray-50",
-                    selected?.has(key) && "bg-primary-50",
+                    selected?.has(key) && "bg-primary-50 hover:bg-primary-50",
                   )}
                   style={{ top: rowIndex * rowHeight, height: rowHeight, gridTemplateColumns: gridTemplate(columns, selected !== undefined, rowActions !== undefined) }}
                 >

@@ -24,6 +24,7 @@ export {
   sanitizeMoneyInput,
   stripMoneyGrouping,
   renderMoneyCell,
+  renderAmountSemantic,
   isCanonicalMoneyString,
 } from "./utils/money";
 export {

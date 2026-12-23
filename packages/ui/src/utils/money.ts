@@ -78,6 +78,23 @@ export function moneyColorClass(amount: string): string {
   return "";
 }
 
+/**
+ * UI-REDESIGN P4 — the ERP display convention for amount cells
+ * (DESIGN_TOKENS §4 companion): zero renders an em-dash (gray), negative
+ * renders ACCOUNTING PARENTHESES (red — the sign stays visible without a
+ * minus sign that can be lost in RTL digit runs), positive renders plain.
+ * Returns the DISPLAY STRING only — pair with moneyColorClass for tone.
+ */
+export function renderAmountSemantic(amount: string, minorUnits = 2): string {
+  const sign = moneySign(amount);
+  if (sign === "zero") return "\u2014";
+  if (sign === "negative") {
+    const grouped = formatMoneyDisplay(amount, minorUnits).replace("-", "");
+    return `(${grouped})`;
+  }
+  return formatMoneyDisplay(amount, minorUnits);
+}
+
 /** Currency chip label: ISO code + Arabic symbol (`SAR ر.س`) — LTR-isolated digits stay. */
 export function currencyChipLabel(currency: string): string {
   const symbols: Record<string, string> = {

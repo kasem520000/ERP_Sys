@@ -68,7 +68,7 @@ export function ApprovalsQueue({
 }: ApprovalsQueueProps): JSX.Element {
   return (
     <section
-      className={cn("rounded-lg border bg-surface", className)}
+      className={cn("rounded-lg border bg-surface-card", className)}
       aria-label={labels.title}
     >
       <header className="border-b px-4 py-3">
@@ -80,7 +80,7 @@ export function ApprovalsQueue({
           <div className="h-12 animate-pulse rounded bg-surface-muted" />
         </div>
       ) : rows.length === 0 ? (
-        <p className="p-8 text-center text-sm text-muted-foreground">{labels.empty}</p>
+        <p className="p-8 text-center text-sm text-gray-600">{labels.empty}</p>
       ) : (
         <ul className="divide-y">
           {rows.map((row) => (
@@ -99,9 +99,13 @@ export function ApprovalsQueue({
                   </button>
                   <DocumentStatusBadge status={row.status} label={labels.statusLabel} size="sm" />
                 </div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-600">
+                  {/* bidi: label + name stay in the reading direction; the ISO
+                      date is an isolated LTR run so separators never mirror
+                      (RTL §5 — the "By : name · date" drift class). */}
                   <span>
-                    {labels.submittedBy}: {row.submittedBy} · {row.submittedAt}
+                    {labels.submittedBy}: <span style={bidiIsolateStyle}>{row.submittedBy}</span> ·{" "}
+                    <span className="font-mono tabular-nums" dir="ltr">{row.submittedAt}</span>
                   </span>
                   <span className="font-mono tabular-nums" dir="ltr">
                     {labels.totalBase}: {row.totalBase} {row.currency}
@@ -111,7 +115,7 @@ export function ApprovalsQueue({
                   ) : null}
                 </div>
                 {row.isOwnSubmission ? (
-                  <span className="text-xs text-warning">{labels.selfApprovalHint}</span>
+                  <span className="text-xs text-warning-700">{labels.selfApprovalHint}</span>
                 ) : null}
               </div>
               <div className="flex items-center gap-2">

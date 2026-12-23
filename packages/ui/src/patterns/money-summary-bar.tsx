@@ -13,7 +13,7 @@ import type { JSX } from "react";
 
 import { cn } from "../utils/cn";
 import { subtractExact } from "../utils/exact-decimal";
-import { formatMoneyDisplay } from "../utils/money";
+import { formatMoneyDisplay, renderAmountSemantic } from "../utils/money";
 
 export interface MoneySummaryBarProps {
   /** Σdebit (canonical decimal string, document currency). */
@@ -49,9 +49,9 @@ export function MoneySummaryBar({
   return (
     <div
       className={cn(
-        "sticky bottom-0 z-10 flex items-center justify-between gap-4 rounded-lg border bg-surface px-4",
+        "sticky bottom-0 z-10 flex items-center justify-between gap-4 rounded-xl border bg-surface-card px-4 shadow-e3",
         compact ? "py-2" : "py-3",
-        balanced ? "border-success/40" : "border-finance-negative/50",
+        balanced ? "border-success-border" : "border-danger-border",
         className,
       )}
       role="status"
@@ -61,22 +61,22 @@ export function MoneySummaryBar({
         <SummaryCell label={labels.debit} value={formatMoneyDisplay(debit, minorUnits)} currency={currency} />
         <SummaryCell label={labels.credit} value={formatMoneyDisplay(credit, minorUnits)} currency={currency} />
         <div className="flex flex-col">
-          <span className="text-xs text-muted-foreground">{labels.difference}</span>
+          <span className="text-xs text-gray-600">{labels.difference}</span>
           <span
             className={cn(
               "font-mono text-sm tabular-nums",
-              balanced ? "text-success" : "text-finance-negative",
+              balanced ? "text-success-700" : "text-finance-negative",
             )}
             dir="ltr"
           >
-            {formatMoneyDisplay(difference, minorUnits)}
+            {renderAmountSemantic(difference, minorUnits)}
           </span>
         </div>
       </div>
       <span
         className={cn(
-          "rounded px-2 py-1 text-xs font-medium",
-          balanced ? "bg-success/10 text-success" : "bg-finance-negative/10 text-finance-negative",
+          "rounded-full px-2 py-0.5 text-xs font-medium",
+          balanced ? "bg-success-bg text-success-text" : "bg-danger-bg text-danger-text",
         )}
       >
         {balanced ? labels.balanced : labels.unbalanced}
@@ -96,9 +96,9 @@ function SummaryCell({
 }): JSX.Element {
   return (
     <div className="flex flex-col">
-      <span className="text-xs text-muted-foreground">{label}</span>
-      <span className="font-mono text-sm tabular-nums" dir="ltr">
-        {value} <span className="text-xs text-muted-foreground">{currency}</span>
+      <span className="text-xs text-gray-600">{label}</span>
+      <span className="font-mono text-sm tabular-nums text-gray-900" dir="ltr">
+        {value} <span className="text-xs text-gray-600">{currency}</span>
       </span>
     </div>
   );

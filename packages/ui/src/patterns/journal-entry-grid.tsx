@@ -311,7 +311,7 @@ export function JournalEntryGrid({
         <Button variant="secondary" size="sm" onClick={addLine} disabled={disabled}>
           + {labels.addLine}
         </Button>
-        <span className="text-xs text-muted-foreground" aria-hidden>
+        <span className="text-xs text-gray-600" aria-hidden>
           Ctrl+D {labels.duplicateLine} · Alt+Enter {labels.addLine}
         </span>
       </div>

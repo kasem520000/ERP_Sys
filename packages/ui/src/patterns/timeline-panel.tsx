@@ -64,13 +64,13 @@ export function TimelinePanel({ locale, title, items, emptyText, className }: Ti
       lang={locale}
       aria-label={title}
       data-testid="timeline-panel"
-      className={cn("rounded-lg border bg-surface", className)}
+      className={cn("rounded-lg border bg-surface-card", className)}
     >
       {title !== undefined && (
         <h3 className="border-b px-4 py-3 text-sm font-semibold">{title}</h3>
       )}
       {items.length === 0 ? (
-        <p className="px-4 py-4 text-sm text-muted-foreground" data-testid="timeline-panel-empty">
+        <p className="px-4 py-4 text-sm text-gray-600" data-testid="timeline-panel-empty">
           {emptyText ?? "—"}
         </p>
       ) : (
@@ -95,7 +95,7 @@ export function TimelinePanel({ locale, title, items, emptyText, className }: Ti
                 <div className="flex flex-wrap items-center gap-2">
                   <time
                     dateTime={ISO_DATE_RE.test(item.date) ? item.date : undefined}
-                    className="font-mono text-xs tabular-nums text-muted-foreground"
+                    className="font-mono text-xs tabular-nums text-gray-600"
                     dir="ltr"
                   >
                     {item.date}
@@ -109,7 +109,7 @@ export function TimelinePanel({ locale, title, items, emptyText, className }: Ti
                 </div>
                 <span className="text-sm font-medium">{item.title}</span>
                 {item.subtitle !== undefined && item.subtitle !== "" && (
-                  <span className="text-xs text-muted-foreground">{item.subtitle}</span>
+                  <span className="text-xs text-gray-600">{item.subtitle}</span>
                 )}
               </div>
             </li>
