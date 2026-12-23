@@ -14,6 +14,7 @@ import type { JSX } from "react";
 import { Button } from "../components/button";
 import { DocumentStatusBadge } from "../components/badge";
 import { cn } from "../utils/cn";
+import { bidiIsolateStyle } from "../utils/bidi";
 
 export interface ApprovalsQueueRow {
   id: string;
