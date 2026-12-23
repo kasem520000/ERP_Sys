@@ -309,7 +309,9 @@ Below `lg`, back-office archetypes degrade to read-mostly (see
 |-------|-------|-----|
 | `--erp-duration-instant` | 0ms | Sorting, filtering, totals updates, posting confirmations |
 | `--erp-duration-fast` | 120ms | Enter/exit of menus, tooltips, small feedback |
-| `--erp-duration-base` | 150ms | **Maximum** for any enter/exit or position shift |
+| `--erp-duration-base` | 150ms | Hover/focus color, tab indicator, collapse/expand |
+| `--erp-duration-standard` | 200ms | Dropdown/tooltip enter-exit |
+| `--erp-duration-medium` | 250ms | Drawer/dialog travel — **Maximum** for any motion |
 | `--erp-ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default |
 | `--erp-ease-enter` | `cubic-bezier(0, 0, 0.2, 1)` | Enter |
 | `--erp-ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Exit |

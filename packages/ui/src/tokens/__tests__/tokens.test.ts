@@ -164,6 +164,8 @@ const EXPECTED: Record<string, string> = {
   "--erp-duration-instant": "0ms",
   "--erp-duration-fast": "120ms",
   "--erp-duration-base": "150ms",
+  "--erp-duration-standard": "200ms",
+  "--erp-duration-medium": "250ms",
   "--erp-ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
   "--erp-ease-enter": "cubic-bezier(0, 0, 0.2, 1)",
   "--erp-ease-exit": "cubic-bezier(0.4, 0, 1, 1)",
@@ -313,6 +315,8 @@ describe("token layer byte-matches DESIGN_TOKENS.md", () => {
     expectEqual("--erp-duration-instant", tokens.motion.durationInstant);
     expectEqual("--erp-duration-fast", tokens.motion.durationFast);
     expectEqual("--erp-duration-base", tokens.motion.durationBase);
+    expectEqual("--erp-duration-standard", tokens.motion.durationStandard);
+    expectEqual("--erp-duration-medium", tokens.motion.durationMedium);
     expectEqual("--erp-ease-standard", tokens.motion.easeStandard);
     expectEqual("--erp-ease-enter", tokens.motion.easeEnter);
     expectEqual("--erp-ease-exit", tokens.motion.easeExit);

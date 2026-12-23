@@ -9,13 +9,21 @@ Functional motion only. Motion in this product exists to make state changes *leg
 
 ## 1. Duration budget (hard limits)
 
+> **UI-REDESIGN P8 decision record (2026-12):** the absolute maximum moves from
+> 150ms to **250ms**, scoped to overlay travel only (drawers/dialogs feel
+> perceptibly weightless below that); everything else keeps the old budget.
+> Financial tables, posting confirmations and route changes stay instant —
+> the amendment changes pacing, never the trust laws in §3.
+
 | Token | Value | Applies to |
 |-------|-------|------------|
 | `--erp-duration-instant` | **0ms** | Default for all data/state updates |
-| `--erp-duration-fast` | **120ms** | Enter/exit: menus, tooltips, popovers, toasts, small feedback |
-| `--erp-duration-base` | **150ms** | **Absolute maximum** for any enter/exit or position shift |
+| `--erp-duration-fast` | **120ms** | Enter/exit: menus, toasts, small feedback |
+| `--erp-duration-base` | **150ms** | Hover/focus color, tab indicator, collapse |
+| `--erp-duration-standard` | **200ms** | Dropdown/tooltip enter-exit |
+| `--erp-duration-medium` | **250ms** | Drawer/dialog travel — **absolute maximum** |
 
-Any animation longer than 150ms, or animating more than opacity + ≤4px translate
+Any animation longer than 250ms, or animating more than opacity + ≤4px translate
 (scale ≤1.02), requires a design decision record — expect the answer to be "no".
 
 ## 2. What may animate (sanctioned list)
@@ -37,6 +45,12 @@ Everything else — especially everything financial — is instant.
 
 1. **Financial data display**: totals, balances, Δ indicators, statements — updates are
    instant. Numbers must never "count up", fade, or slide.
+   **P8 scoped exception (decision record):** dashboard KPI cards MAY run a single
+   400ms requestAnimationFrame count-up on first mount / value *change* (not on
+   re-render), switching to instant display under `prefers-reduced-motion`. The
+   exception is limited to KPI hero numbers — ledger/table/report figures never
+   animate. The KpiStatCard value-change flash (teal 5%, single pass) rides the
+   same exception.
 2. **Posting confirmation**: the moment a document posts, the status badge flips and the
    toast appears — no celebratory motion, no confetti, no camera movement. Trust is the
    emotion; delay reads as doubt.

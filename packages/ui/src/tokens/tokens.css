@@ -186,10 +186,14 @@
   --erp-width-sidebar-collapsed: 72px;
   --erp-height-header: 56px;
 
-  /* §13 Motion — durations & easings (MOTION_GUIDELINES) */
+  /* §13 Motion — durations & easings (MOTION_GUIDELINES). P8 amendment:
+     standard 200ms = dropdowns/tooltips enter-exit · medium 250ms =
+     drawer/dialog travel (the documented 150ms→250ms decision record). */
   --erp-duration-instant: 0ms;
   --erp-duration-fast: 120ms;
   --erp-duration-base: 150ms;
+  --erp-duration-standard: 200ms;
+  --erp-duration-medium: 250ms;
   --erp-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --erp-ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --erp-ease-exit: cubic-bezier(0.4, 0, 1, 1);

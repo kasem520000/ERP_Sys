@@ -4,6 +4,10 @@
  * EmptyState / LoadingState / ErrorState / Breadcrumbs / Pagination —
  * the state+navigation set (catalog §1 rows; states must exist before
  * first release — "every component tolerates loading/empty/error").
+ *
+ * UI-REDESIGN P8: EmptyState = the designed empty (icon inside a 64px sunken
+ * circle + short human title + one help sentence + ONE primary action +
+ * optional secondary link); LoadingState gains the kpi two-bar skeleton.
  */
 import type { JSX, ReactNode } from "react";
 import { useId } from "react";
@@ -16,6 +20,7 @@ export function EmptyState({
   title,
   description,
   primaryAction,
+  secondaryAction,
   className,
 }: {
   icon?: IconName;
@@ -23,14 +28,23 @@ export function EmptyState({
   title: string;
   description?: string;
   primaryAction?: ReactNode;
+  /** Optional quiet link under the primary action ("استيراد من ملف…"). */
+  secondaryAction?: ReactNode;
   className?: string;
 }): JSX.Element {
   return (
-    <div className={cn("flex flex-col items-center justify-center gap-2 py-12 text-center", className)}>
-      <Icon name={icon} size={24} className="text-gray-400" />
-      <p className="text-sm font-medium text-gray-800">{title}</p>
+    <div className={cn("flex flex-col items-center justify-center gap-3 py-12 text-center", className)}>
+      <span className="flex size-16 items-center justify-center rounded-full bg-surface-sunken text-gray-400">
+        <Icon name={icon} size={24} />
+      </span>
+      <p className="text-sm font-semibold text-gray-800">{title}</p>
       {description !== undefined && <p className="max-w-sm text-xs text-gray-600">{description}</p>}
-      {primaryAction !== undefined && <div className="mt-2">{primaryAction}</div>}
+      {(primaryAction !== undefined || secondaryAction !== undefined) && (
+        <div className="mt-1 flex flex-col items-center gap-2">
+          {primaryAction !== undefined && primaryAction}
+          {secondaryAction !== undefined && secondaryAction}
+        </div>
+      )}
     </div>
   );
 }
@@ -40,11 +54,21 @@ export function LoadingState({
   rows = 5,
   className,
 }: {
-  variant?: "table" | "form" | "report";
+  variant?: "table" | "form" | "report" | "kpi";
   rows?: number;
   className?: string;
 }): JSX.Element {
   const grid = variant === "table";
+  // kpi skeleton: the two-bar shape (short label bar + wide value bar)
+  if (variant === "kpi") {
+    return (
+      <div aria-busy="true" className={cn("flex flex-col gap-2", className)}>
+        <div className="h-3 w-24 animate-pulse rounded-full bg-gray-100 motion-reduce:animate-none" />
+        <div className="h-7 w-40 animate-pulse rounded-lg bg-gray-100 motion-reduce:animate-none" />
+        <div className="h-2.5 w-32 animate-pulse rounded-full bg-gray-100 motion-reduce:animate-none" />
+      </div>
+    );
+  }
   return (
     <div aria-busy="true" className={cn("flex flex-col gap-2", className)}>
       {Array.from({ length: rows }).map((_, i) =>

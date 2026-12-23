@@ -168,11 +168,14 @@ export const breakpoints = { sm: 640, md: 768, lg: 1024, xl: 1280, xl2: 1536 } a
  *  shell geometry §6.4 — sidebar / rail / header). */
 export const layoutWidths = { journalGrid: 960, sidebar: 264, sidebarCollapsed: 72, header: 56 } as const;
 
-/** §13 Motion — durations & easings (150ms absolute maximum). */
+/** §13 Motion — durations & easings (250ms absolute maximum — the P8
+ *  amendment decision record; reduced-motion collapses everything to 0). */
 export const motion = {
   durationInstant: "0ms",
   durationFast: "120ms",
   durationBase: "150ms",
+  durationStandard: "200ms",
+  durationMedium: "250ms",
   easeStandard: "cubic-bezier(0.2, 0, 0, 1)",
   easeEnter: "cubic-bezier(0, 0, 0.2, 1)",
   easeExit: "cubic-bezier(0.4, 0, 1, 1)",
