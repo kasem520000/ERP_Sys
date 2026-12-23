@@ -19,6 +19,7 @@ import { cn } from "../utils/cn";
 import { DirectionProvider, DensityProvider, useDirection, type Density } from "../utils/direction";
 import { Icon, type IconName } from "../utils/icons";
 import { Dialog } from "./overlays";
+import { Drawer } from "./overlays";
 import { Tooltip } from "./overlays";
 import { Button } from "./button";
 import { ToastProvider } from "./toast";
@@ -413,6 +414,26 @@ export function AppShell({
               >
                 {strings.skipToContent}
               </a>
+              {/* mobile: menu button opens the full nav drawer (P7); the
+                  command-search icon opens the palette full-screen below md */}
+              {hasNav && (
+                <button
+                  type="button"
+                  onClick={() => setMobileNavOpen(true)}
+                  aria-label={strings.moreLabel}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-600 outline-none hover:bg-surface-sunken hover:text-gray-900 lg:hidden"
+                >
+                  <Icon name="kebab-vertical" size={16} />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setCommandOpen(true)}
+                aria-label={strings.commandMenuLabel}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-600 outline-none hover:bg-surface-sunken hover:text-gray-900 md:hidden"
+              >
+                <Icon name="search" size={16} />
+              </button>
               {/* sidebar collapse toggle (desktop) — persisted per device */}
               {hasNav && (
                 <button
@@ -454,7 +475,7 @@ export function AppShell({
               >
                 {hasNav && <NavigationSidebar navigation={navigation} activePath={activePath} hrefFor={hrefFor} locale={locale} collapsed={collapsed} />}
               </aside>
-              <main id="main-content" className="min-w-0 flex-1 px-4 py-6 lg:px-6">
+              <main id="main-content" className="mx-auto min-w-0 w-full max-w-[90rem] flex-1 px-4 py-6 lg:px-6">
                 {children}
               </main>
             </div>
@@ -492,9 +513,11 @@ export function AppShell({
             </ul>
           </Dialog>
           {hasNav && (
-            <Dialog open={mobileNavOpen} onOpenChange={setMobileNavOpen} title={strings.moreLabel} size="sm">
+            /* P7 — the mobile nav is a start-side drawer (overlay + outside
+               close), not a centered dialog; the tab bar's More opens it too. */
+            <Drawer open={mobileNavOpen} onOpenChange={setMobileNavOpen} title={strings.moreLabel} side="start">
               <NavigationSidebar navigation={navigation} activePath={activePath} hrefFor={hrefFor} locale={locale} className="h-auto w-full px-0 py-0" />
-            </Dialog>
+            </Drawer>
           )}
         </ToastProvider>
       </DensityProvider>
