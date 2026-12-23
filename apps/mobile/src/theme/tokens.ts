@@ -49,6 +49,19 @@ export const colors = {
     900: "#042F2E",
     950: "#032726",
   },
+  accent: {
+    50: "#F0F9FF",
+    100: "#E0F2FE",
+    200: "#BAE6FD",
+    300: "#7DD3FC",
+    400: "#38BDF8",
+    500: "#0EA5E9",
+    600: "#0284C7",
+    700: "#0369A1",
+    800: "#075985",
+    900: "#0C4A6E",
+    950: "#082F49",
+  },
   gray: {
     50: "#F9FAFB",
     100: "#F3F4F6",
@@ -68,6 +81,13 @@ export const colors = {
   danger: { solid: "#B91C1C", tintBg: "#FEE2E2", tintText: "#991B1B", tintBorder: "#FECACA" },
   info: { solid: "#1D4ED8", tintBg: "#DBEAFE", tintText: "#1E40AF", tintBorder: "#BFDBFE" },
   finance: { positive: "#15803D", negative: "#B91C1C", neutral: "inherit" },
+} as const;
+
+/** §4b Chart palette — the FIXED series ordering (canonical mirror). */
+export const charts = {
+  series: ["#0F766E", "#0369A1", "#F59E0B", "#2563EB", "#2DD4BF", "#9CA3AF"],
+  positive: "#16A34A",
+  negative: "#DC2626",
 } as const;
 
 /** §5 — surfaces (page/card/sunken/overlay + the POS dark panel pair). */
@@ -127,7 +147,7 @@ export const spacing = {
 } as const;
 
 /** §8 — radii (canonical px form; see `radius` for the RN numbers). */
-export const radii = { sm: "4px", md: "6px", lg: "8px", full: "9999px" } as const;
+export const radii = { sm: "4px", md: "6px", lg: "8px", xl: "12px", xl2: "16px", full: "9999px" } as const;
 
 /** §9 — density measurements — compact (default) / comfortable. */
 export const density = {
@@ -212,7 +232,7 @@ export const space = {
 } as const;
 
 /** §8 — radii as RN numbers (dp). */
-export const radius = { sm: 4, md: 6, lg: 8, full: 9999 } as const;
+export const radius = { sm: 4, md: 6, lg: 8, xl: 12, xl2: 16, full: 9999 } as const;
 
 /** §6 — the four documented weights (400 body · 500 emphasis/labels ·
  *  600 headings/buttons · 700 totals & 2xl only). */

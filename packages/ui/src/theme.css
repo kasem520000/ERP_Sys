@@ -22,6 +22,22 @@
   --color-primary-800: var(--erp-color-primary-800);
   --color-primary-900: var(--erp-color-primary-900);
   --color-primary-950: var(--erp-color-primary-950);
+  /* base steps — `text-primary`/`outline-primary` resolve to the action teal */
+  --color-primary: var(--erp-color-primary-600);
+
+  /* §1b secondary accent — deep sky (analytics secondary, distinctions) */
+  --color-accent-50: var(--erp-color-accent-50);
+  --color-accent-100: var(--erp-color-accent-100);
+  --color-accent-200: var(--erp-color-accent-200);
+  --color-accent-300: var(--erp-color-accent-300);
+  --color-accent-400: var(--erp-color-accent-400);
+  --color-accent-500: var(--erp-color-accent-500);
+  --color-accent-600: var(--erp-color-accent-600);
+  --color-accent-700: var(--erp-color-accent-700);
+  --color-accent-800: var(--erp-color-accent-800);
+  --color-accent-900: var(--erp-color-accent-900);
+  --color-accent-950: var(--erp-color-accent-950);
+  --color-accent: var(--erp-color-accent-600);
 
   --color-gray-50: var(--erp-color-gray-50);
   --color-gray-100: var(--erp-color-gray-100);
@@ -56,8 +72,18 @@
   --color-info-text: #1E40AF;
   --color-info-border: #BFDBFE;
 
-  --color-finance-positive: #15803D;
-  --color-finance-negative: #B91C1C;
+  --color-finance-positive: var(--erp-color-finance-positive);
+  --color-finance-negative: var(--erp-color-finance-negative);
+
+  /* §4b chart palette — utilities (bg-chart-1, text-chart-positive …) */
+  --color-chart-1: var(--erp-chart-1);
+  --color-chart-2: var(--erp-chart-2);
+  --color-chart-3: var(--erp-chart-3);
+  --color-chart-4: var(--erp-chart-4);
+  --color-chart-5: var(--erp-chart-5);
+  --color-chart-6: var(--erp-chart-6);
+  --color-chart-positive: var(--erp-chart-positive);
+  --color-chart-negative: var(--erp-chart-negative);
 
   --color-surface-page: var(--erp-surface-page);
   --color-surface-card: var(--erp-surface-card);
@@ -65,6 +91,18 @@
   --color-surface-overlay: var(--erp-surface-overlay);
   --color-surface-pos: var(--erp-surface-pos);
   --color-surface-pos-raised: var(--erp-surface-pos-raised);
+  /* pattern-level semantic aliases — `bg-surface` (card) + `bg-surface-muted`
+     (sunken) + `text-muted-foreground` (secondary text) resolve to the SAME
+     tokens as the explicit spellings (one design language, two spellings) */
+  --color-surface: var(--erp-surface-card);
+  --color-surface-muted: var(--erp-surface-sunken);
+  --color-muted-foreground: var(--erp-color-gray-600);
+  /* base semantic steps — `text-success`/`border-success/40` etc. */
+  --color-success: var(--erp-color-success-700);
+  --color-success-info: var(--erp-color-success-info-700);
+  --color-warning: var(--erp-color-warning-700);
+  --color-danger: var(--erp-color-danger-700);
+  --color-info: var(--erp-color-info-700);
 
   --color-subtle: var(--erp-border-subtle);
   --color-default: var(--erp-border-default);
@@ -102,6 +140,8 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
   --radius-full: 9999px;
 
   --shadow-e1: 0 1px 2px rgb(3 7 18 / 0.06);
@@ -131,6 +171,13 @@
 /* Layer ordering: tokens as plain properties first (import order handles
    this), then Tailwind utilities stay overridable by components. */
 @layer base {
+  /* default border color — a bare `border`/`divide-y` renders the subtle
+     token (the card contract: 1px subtle + shadow e2), never currentColor */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--erp-border-subtle);
+  }
   html {
     background-color: var(--erp-surface-page);
     color: var(--erp-color-gray-900);

@@ -27,6 +27,18 @@ const EXPECTED: Record<string, string> = {
   "--erp-color-primary-800": "#134E4A",
   "--erp-color-primary-900": "#042F2E",
   "--erp-color-primary-950": "#032726",
+  // §1b secondary accent — deep sky (analytics secondary)
+  "--erp-color-accent-50": "#F0F9FF",
+  "--erp-color-accent-100": "#E0F2FE",
+  "--erp-color-accent-200": "#BAE6FD",
+  "--erp-color-accent-300": "#7DD3FC",
+  "--erp-color-accent-400": "#38BDF8",
+  "--erp-color-accent-500": "#0EA5E9",
+  "--erp-color-accent-600": "#0284C7",
+  "--erp-color-accent-700": "#0369A1",
+  "--erp-color-accent-800": "#075985",
+  "--erp-color-accent-900": "#0C4A6E",
+  "--erp-color-accent-950": "#082F49",
   // §2 neutrals
   "--erp-color-gray-50": "#F9FAFB",
   "--erp-color-gray-100": "#F3F4F6",
@@ -64,6 +76,15 @@ const EXPECTED: Record<string, string> = {
   "--erp-color-finance-positive": "#15803D",
   "--erp-color-finance-negative": "#B91C1C",
   "--erp-color-finance-neutral": "inherit",
+  // §4b chart palette — the fixed series ordering
+  "--erp-chart-1": "#0F766E",
+  "--erp-chart-2": "#0369A1",
+  "--erp-chart-3": "#F59E0B",
+  "--erp-chart-4": "#2563EB",
+  "--erp-chart-5": "#2DD4BF",
+  "--erp-chart-6": "#9CA3AF",
+  "--erp-chart-positive": "#16A34A",
+  "--erp-chart-negative": "#DC2626",
   // §5 surfaces, borders, elevation
   "--erp-surface-page": "#F9FAFB",
   "--erp-surface-card": "#FFFFFF",
@@ -107,6 +128,8 @@ const EXPECTED: Record<string, string> = {
   "--erp-radius-sm": "4px",
   "--erp-radius-md": "6px",
   "--erp-radius-lg": "8px",
+  "--erp-radius-xl": "12px",
+  "--erp-radius-2xl": "16px",
   "--erp-radius-full": "9999px",
   // §10 z-index
   "--erp-z-base": "0",

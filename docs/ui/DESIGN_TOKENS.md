@@ -1,6 +1,6 @@
 # Design Tokens
 
-> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-10-27
+> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-12-23 (UI-REDESIGN Phase 1: §1b accent ramp, §4b chart palette, §8 xl/2xl radii)
 
 The single source of truth for visual values in `packages/ui` and all apps. Values are
 **concrete and normative**: implementations read tokens, never invent hexes or px values.
@@ -33,6 +33,20 @@ confused with brand chrome.
 
 Contrast notes (vs `#FFFFFF`): primary-600 ≈ 5.5:1 (passes AA text/UI), primary-700
 ≈ 7.4:1. White text on primary-600 buttons ≈ 5.5:1 — AA compliant at all text sizes.
+
+### 1b. Color — secondary accent (deep sky)
+
+Analytics secondary + visual distinction ramp. **Teal stays identity/actions only** —
+accent never carries success/info semantics.
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `--erp-color-accent-50` | `#F0F9FF` | Tinted chips, selected secondary |
+| `--erp-color-accent-300` | `#7DD3FC` | Text on dark surfaces (dark re-bind) |
+| `--erp-color-accent-500` | `#0EA5E9` | Chart secondary bright |
+| `--erp-color-accent-600` | `#0284C7` | Actions on accent surfaces |
+| `--erp-color-accent-700` | `#0369A1` | Chart series 2, links-secondary |
+| `--erp-color-accent-950` | `#082F49` | Deep background washes |
 
 ## 2. Color — neutrals (gray scale)
 
@@ -86,6 +100,22 @@ components reference the four pairs above, not arbitrary stops.
 on an expense account is not red; a *negative* receivable balance is. Debit/credit
 columns are distinguished by column headers (مدين / دائن), not color. This prevents the
 classic bilingual-ERP confusion where "red = haram/owed" clashes with accounting sides.
+
+### 4b. Chart palette (fixed series ordering)
+
+Every chart consumes this ordering — never re-ordered per chart; flow charts swap in
+positive/negative (never teal). Dark mode re-binds to brighter equivalents (§17).
+
+| Token | Light | Dark | Role |
+|-------|-------|------|------|
+| `--erp-chart-1` | `#0F766E` | `#2DD4BF` | Series 1 (teal) |
+| `--erp-chart-2` | `#0369A1` | `#38BDF8` | Series 2 (sky) |
+| `--erp-chart-3` | `#F59E0B` | `#FBBF24` | Series 3 (amber) |
+| `--erp-chart-4` | `#2563EB` | `#60A5FA` | Series 4 (blue) |
+| `--erp-chart-5` | `#2DD4BF` | `#5EEAD4` | Series 5 (teal light) |
+| `--erp-chart-6` | `#9CA3AF` | `#9CA3AF` | Series 6 (gray) |
+| `--erp-chart-positive` | `#16A34A` | `#4ADE80` | Positive flow bars/areas |
+| `--erp-chart-negative` | `#DC2626` | `#F87171` | Negative flow bars/areas |
 
 ## 5. Surfaces, borders, elevation
 
@@ -168,7 +198,9 @@ financial *reports and exports* always use Western digits at MVP
 |-------|----|-----|
 | `--erp-radius-sm` | 4 | Badges, chips, checkboxes |
 | `--erp-radius-md` | 6 | Buttons, inputs, selects |
-| `--erp-radius-lg` | 8 | Cards, dialogs, drawers, table containers |
+| `--erp-radius-lg` | 8 | Inputs, buttons, table containers |
+| `--erp-radius-xl` | 12 | Cards, drawers (UI-REDESIGN Phase 1) |
+| `--erp-radius-2xl` | 16 | Dialogs, hero mockups |
 | `--erp-radius-full` | 9999px | Avatars, pills, toggle knobs |
 
 Print templates use their own physical sizes ([../reporting/PRINTING_AND_EXPORT.md](../reporting/PRINTING_AND_EXPORT.md)).

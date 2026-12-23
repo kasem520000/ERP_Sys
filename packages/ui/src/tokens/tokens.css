@@ -18,6 +18,20 @@
   --erp-color-primary-900: #042F2E;
   --erp-color-primary-950: #032726;
 
+  /* §1b Secondary accent — deep sky (analytics secondary, distinctions).
+     Teal stays identity/actions ONLY; accent never carries success/info. */
+  --erp-color-accent-50: #F0F9FF;
+  --erp-color-accent-100: #E0F2FE;
+  --erp-color-accent-200: #BAE6FD;
+  --erp-color-accent-300: #7DD3FC;
+  --erp-color-accent-400: #38BDF8;
+  --erp-color-accent-500: #0EA5E9;
+  --erp-color-accent-600: #0284C7;
+  --erp-color-accent-700: #0369A1;
+  --erp-color-accent-800: #075985;
+  --erp-color-accent-900: #0C4A6E;
+  --erp-color-accent-950: #082F49;
+
   /* §2 Neutrals — gray scale */
   --erp-color-gray-50: #F9FAFB;
   --erp-color-gray-100: #F3F4F6;
@@ -63,6 +77,18 @@
   --erp-color-finance-positive: #15803D;
   --erp-color-finance-negative: #B91C1C;
   --erp-color-finance-neutral: inherit;
+
+  /* §4b Chart palette — the FIXED ordering every chart consumes
+     (DESIGN_TOKENS §4b): teal, accent, amber, blue, teal-light, gray.
+     Flow charts swap in positive/negative (never teal). */
+  --erp-chart-1: #0F766E;
+  --erp-chart-2: #0369A1;
+  --erp-chart-3: #F59E0B;
+  --erp-chart-4: #2563EB;
+  --erp-chart-5: #2DD4BF;
+  --erp-chart-6: #9CA3AF;
+  --erp-chart-positive: #16A34A;
+  --erp-chart-negative: #DC2626;
 
   /* §5 Surfaces, borders, elevation */
   --erp-surface-page: #F9FAFB;
@@ -111,6 +137,8 @@
   --erp-radius-sm: 4px;
   --erp-radius-md: 6px;
   --erp-radius-lg: 8px;
+  --erp-radius-xl: 12px;
+  --erp-radius-2xl: 16px;
   --erp-radius-full: 9999px;
 
   /* §10 Z-index layers */
@@ -205,6 +233,12 @@
   --erp-color-primary-800: #99F6E4;
   --erp-color-primary-900: #99F6E4;
 
+  /* §1b Secondary accent — the TEXT-SERVING steps re-bind to the
+     dark-surface sky lights (mirrors the primary re-bind pattern). */
+  --erp-color-accent-700: #7DD3FC;
+  --erp-color-accent-800: #BAE6FD;
+  --erp-color-accent-900: #BAE6FD;
+
   /* §2 Neutrals — inverted for dark surfaces (50↔950, 100↔900, …) */
   --erp-color-gray-50: #030712;
   --erp-color-gray-100: #111827;
@@ -235,6 +269,17 @@
   --erp-color-info-tint-bg: #172554;
   --erp-color-info-tint-text: #93C5FD;
   --erp-color-info-tint-border: #1E40AF;
+
+  /* §4b Chart palette — dark-surface variants (desaturated lights for
+     AA-adjacent contrast on #111827; the ORDERING stays fixed). */
+  --erp-chart-1: #2DD4BF;
+  --erp-chart-2: #38BDF8;
+  --erp-chart-3: #FBBF24;
+  --erp-chart-4: #60A5FA;
+  --erp-chart-5: #5EEAD4;
+  --erp-chart-6: #9CA3AF;
+  --erp-chart-positive: #4ADE80;
+  --erp-chart-negative: #F87171;
 
   /* §5 Surfaces, borders, elevation — the dark re-binds */
   --erp-surface-page: #030712;
