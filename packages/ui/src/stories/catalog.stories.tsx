@@ -13,7 +13,8 @@ import {
   NumberInput, SearchInput, MoneyInput, Select, Combobox, Checkbox, RadioGroup, Switch,
   DatePicker, DateRangePicker, Dialog, Drawer, Tooltip, Popover, Tabs, ToastProvider, useToast,
   EmptyState, LoadingState, ErrorState, Breadcrumbs, Pagination, DataTable,
-  CommandMenu, NavigationSidebar, AppShell, Icon,
+  CommandMenu, NavigationSidebar, AppShell, Icon, Card, CardHeader, CardContent, CardFooter,
+  KpiStatCard,
 } from "../index";
 import { NAV_ITEMS, resolveNavigation as resolveNav } from "@erp/contracts";
 
@@ -47,12 +48,24 @@ const demoRows: DemoRow[] = documentRows.map((r) => ({ ...r }));
 
 export const Buttons: StoryFn = () => (
   <div className="flex flex-col gap-3">
-    <Button variant="primary">حفظ / Save</Button>
-    <Button variant="secondary">إلغاء / Cancel</Button>
-    <Button variant="ghost">تخطي / Skip</Button>
-    <Button variant="danger">حذف / Delete</Button>
-    <Button variant="primary" iconStart="plus">فاتورة جديدة / New invoice</Button>
-    <IconButton icon="search" label="بحث / Search" variant="secondary" />
+    <div className="flex flex-wrap items-center gap-2">
+      <Button variant="primary">حفظ / Save</Button>
+      <Button variant="secondary">إلغاء / Cancel</Button>
+      <Button variant="ghost">تخطي / Skip</Button>
+      <Button variant="danger">حذف / Delete</Button>
+      <Button variant="link">عرض التفاصيل / View details</Button>
+    </div>
+    <div className="flex flex-wrap items-center gap-2">
+      <Button size="sm" variant="primary">صغير / sm</Button>
+      <Button size="md" variant="primary">قياسي / md</Button>
+      <Button size="lg" variant="primary">كبير (المصادقة) / lg</Button>
+    </div>
+    <div className="flex flex-wrap items-center gap-2">
+      <Button variant="primary" iconStart="plus">فاتورة جديدة / New invoice</Button>
+      <Button variant="primary" loading>جارٍ الحفظ / Saving…</Button>
+      <Button variant="primary" disabled>معطل / Disabled</Button>
+      <IconButton icon="search" label="بحث / Search" variant="secondary" />
+    </div>
   </div>
 );
 export const ButtonsLoading: StoryFn = () => <Button loading>جارٍ الحفظ / Saving…</Button>;
@@ -130,12 +143,51 @@ export const StatusBadges: StoryFn = () => (
         <Badge mono>#{status}</Badge>
       </div>
     ))}
+    <div className="flex flex-wrap items-center gap-2 border-t border-subtle pt-3">
+      <Badge tone="neutral" dot>مسودة / Draft</Badge>
+      <Badge tone="primary" dot>أساسي / Primary</Badge>
+      <Badge tone="success" dot>منجز / Success</Badge>
+      <Badge tone="success-info" dot>معتمد / Approved</Badge>
+      <Badge tone="warning" dot>قيد الانتظار / Warning</Badge>
+      <Badge tone="danger" dot>ملغي / Danger</Badge>
+      <Badge tone="info" dot>معلومة / Info</Badge>
+      <Badge tone="success" size="md" dot>حجم كبير / md size</Badge>
+    </div>
     <DocumentActions
       status="PENDING_APPROVAL"
       labels={{ submit: "إرسال", approve: "اعتماد", reject: "رفض", post: "ترحيل", reverse: "عكس", cancel: "إلغاء" }}
       onAction={() => {}}
       triggerLabel="إجراءات / Actions"
     />
+  </div>
+);
+
+export const Cards: StoryFn = () => (
+  <div className="grid max-w-3xl grid-cols-1 gap-4 md:grid-cols-2">
+    <Card padded={false}>
+      <div className="p-4">
+        <CardHeader
+          title="ملخص الفترة / Period summary"
+          description="أكتوبر 2026 — ريال سعودي"
+          actions={<Badge tone="success" dot>مرحّل / Posted</Badge>}
+        />
+        <CardContent>
+          <p className="text-sm text-gray-700">صافي الحركة خلال الفترة المحاسبية الحالية مع مقارنة بالفترة السابقة.</p>
+        </CardContent>
+        <CardFooter>
+          <span className="text-xs text-gray-600">الإجمالي</span>
+          <span className="ms-auto font-mono text-sm font-semibold tabular-nums text-gray-900">184,250.00</span>
+        </CardFooter>
+      </div>
+    </Card>
+    <Card interactive>
+      <p className="text-xs font-medium text-gray-600">بطاقة تفاعلية / Interactive card</p>
+      <p className="mt-1 text-sm text-gray-700">مرّر المؤشر — الظل يرتفع من e2 إلى e3 مع حد تيل خفيف. تُستخدم فقط حيث توجد حركة تنقل حقيقية.</p>
+    </Card>
+    <KpiStatCard label="إجمالي المبيعات / Total sales" value="1,284,500" unit="SAR" delta={12.4} comparisonLabel="مقارنة بالشهر الماضي / vs last month" />
+    <KpiStatCard label="المصروفات / Expenses" value="312,040" unit="SAR" delta={-4.2} invertDelta comparisonLabel="انخفاض المصروفات تحسّن / decrease improves margin" />
+    <KpiStatCard label="عدد الفواتير / Invoices" value="486" delta={0} comparisonLabel="بلا تغيير / unchanged" />
+    <KpiStatCard label="التحصيلات / Collections" value="1,102,340" unit="SAR" delta={8.1} />
   </div>
 );
 

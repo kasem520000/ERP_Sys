@@ -14,6 +14,13 @@ import {
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
+  // UI-REDESIGN P2 (registry review entries — all NON-directional:
+  // vertical arrows and trend glyphs never mirror in RTL; tested AR+EN):
+  // KPI delta indicators + dashboard stat glyphs.
+  ArrowUp,
+  ArrowDown,
+  TrendingDown,
+  PanelsTopLeft,
   Archive,
   Banknote,
   Barcode,
@@ -211,6 +218,10 @@ export const ICON_REGISTRY = {
   "arrow-right": ArrowRight,
   "arrow-start": ArrowLeft,
   "arrow-end": ArrowRight,
+  "arrow-up": ArrowUp,
+  "arrow-down": ArrowDown,
+  "trending-down": TrendingDown,
+  "app-window": PanelsTopLeft,
   "chevron-left": ChevronLeft,
   "chevron-right": ChevronRight,
   "chevron-down": ChevronDown,

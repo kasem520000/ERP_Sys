@@ -4,6 +4,11 @@
  * Badge + DocumentStatusBadge (§6.4 NORMATIVE) + DocumentActions — the
  * lifecycle vocabulary components. Tones are FIXED to the token map; text
  * comes from the app i18n bundle (`enums.document_status.*`).
+ *
+ * UI-REDESIGN P2 — the badge law: a status badge is ALWAYS tint background
+ * + dark tint text + tint border + a 6px dot or 12px SVG icon. EMOJI ARE
+ * FORBIDDEN anywhere in the package (catalog-level rule). Two sizes:
+ * sm (tables) · md (pages).
  */
 import type { JSX, ReactNode } from "react";
 
@@ -29,27 +34,46 @@ const TONE_CLASSES: Record<StatusTone, string> = {
   danger: "border-danger-border bg-danger-bg text-danger-text",
 };
 
+/** The 6px status dot color per tone (the badge law — color never travels
+ *  alone: dot + text carry the meaning together). */
+const TONE_DOT: Record<StatusTone, string> = {
+  neutral: "bg-gray-400",
+  primary: "bg-primary-600",
+  info: "bg-info-700",
+  warning: "bg-warning-700",
+  success: "bg-success-700",
+  "success-info": "bg-success-info-700",
+  danger: "bg-danger-700",
+};
+
 export interface BadgeProps {
   children: ReactNode;
-  tone?: "neutral" | "primary";
+  /** Semantic tone (tint bg + tint text + tint border — never a solid). */
+  tone?: "neutral" | "primary" | "success" | "success-info" | "warning" | "danger" | "info";
+  /** 6px colored dot before the content (the status affordance). */
+  dot?: boolean;
   mono?: boolean;
+  /** sm = tables (default) · md = pages/dialogs. */
+  size?: "sm" | "md";
   /** Isolate mixed-script content (codes, numbers) — RTL §5. */
   bidiIsolate?: boolean;
   className?: string;
 }
 
 /** Badge — counts/codes/categories; statuses MUST use DocumentStatusBadge. */
-export function Badge({ children, tone = "neutral", mono, bidiIsolate, className }: BadgeProps): JSX.Element {
+export function Badge({ children, tone = "neutral", dot = false, mono, size = "sm", bidiIsolate, className }: BadgeProps): JSX.Element {
   return (
     <span
       style={bidiIsolate ? bidiIsolateStyle : undefined}
       className={cn(
-        "inline-flex w-fit items-center gap-1 rounded-sm border px-1.5 py-0.5 text-xs leading-4",
-        TONE_CLASSES[tone === "primary" ? "primary" : tone],
+        "inline-flex w-fit items-center gap-1 rounded-full border px-2 py-0.5 font-medium",
+        size === "sm" ? "text-xs leading-4" : "text-sm leading-5",
+        TONE_CLASSES[tone],
         mono && "font-mono tabular-nums",
         className,
       )}
     >
+      {dot && <span aria-hidden="true" className={cn("h-1.5 w-1.5 shrink-0 rounded-full", TONE_DOT[tone])} />}
       {children}
     </span>
   );
@@ -81,7 +105,7 @@ export function DocumentStatusBadge({
     <span
       title={title ?? label}
       className={cn(
-        "inline-flex w-fit items-center gap-1 rounded-sm border px-1.5 py-0.5",
+        "inline-flex w-fit items-center gap-1 rounded-full border px-2 py-0.5 font-medium",
         TONE_CLASSES[style.tone],
         size === "sm" ? "text-xs leading-4" : "text-sm leading-5",
         className,
